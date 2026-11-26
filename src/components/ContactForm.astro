@@ -1,22 +1,26 @@
-<form action="https://formspree.io/f/mkovnvjn" method="POST" class="grid gap-4">
+<form id="contact-form" action="/api/contact" method="POST" class="grid gap-4">
   <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
     <div class="grid gap-1.5">
-      <label class="text-sm font-medium">Name:</label>
+      <label for="contact-name" class="text-sm font-medium">Name:</label>
       <input
+        id="contact-name"
         type="text"
         name="name"
         required
+        maxlength="100"
         class="input-field"
         placeholder="John Doe"
       />
     </div>
 
     <div class="grid gap-1.5">
-      <label class="text-sm font-medium">E-mail:</label>
+      <label for="contact-email" class="text-sm font-medium">E-mail:</label>
       <input
+        id="contact-email"
         type="email"
         name="email"
         required
+        maxlength="200"
         class="input-field"
         placeholder="doe@example.com"
       />
@@ -24,17 +28,68 @@
   </div>
 
   <div class="grid gap-1.5">
-    <label class="text-sm font-medium">Message:</label>
+    <label for="contact-message" class="text-sm font-medium">Message:</label>
     <textarea
+      id="contact-message"
       class="input-field h-25"
       required
+      maxlength="5000"
       name="message"
       placeholder="I would like..."></textarea>
   </div>
 
+  <!-- Honeypot for bots, hidden from people and screen readers -->
+  <input
+    type="text"
+    name="company"
+    tabindex="-1"
+    autocomplete="off"
+    aria-hidden="true"
+    class="hidden"
+  />
+
   <button
     type="submit"
-    class="w-full bg-primary p-2 flex justify-center items-center rounded-md text-white font-bold"
+    class="w-full bg-primary p-2 flex justify-center items-center rounded-md text-white font-bold disabled:opacity-60"
     >Submit</button
   >
+
+  <p data-status role="status" aria-live="polite" class="text-sm min-h-5"></p>
 </form>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>("#contact-form");
+  const status = form?.querySelector<HTMLElement>("[data-status]");
+  const button = form?.querySelector<HTMLButtonElement>("button[type=submit]");
+
+  form?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (!status || !button) return;
+
+    button.disabled = true;
+    button.textContent = "Sending…";
+    status.textContent = "";
+    status.classList.remove("text-red-500", "text-green-600");
+
+    try {
+      const res = await fetch(form.action, {
+        method: "POST",
+        body: new FormData(form),
+      });
+      const data = await res.json().catch(() => ({}));
+
+      if (!res.ok) throw new Error(data.error || "Sending failed.");
+
+      form.reset();
+      status.textContent = "Thanks! Your message has been sent.";
+      status.classList.add("text-green-600");
+    } catch (err) {
+      status.textContent =
+        err instanceof Error ? err.message : "Sending failed.";
+      status.classList.add("text-red-500");
+    } finally {
+      button.disabled = false;
+      button.textContent = "Submit";
+    }
+  });
+</script>
