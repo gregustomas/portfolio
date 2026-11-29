@@ -1349,8 +1349,12 @@ figure {
     --r: calc(var(--card-w) * 2);
     height: calc(100vh + (var(--n) - 1) * 60vh);
   }
+  /* phones: breathing room between the controls, the screenshot and the project details */
+  .cyl-stage {
+    row-gap: 1rem;
+  }
   .cyl-card {
-    --ch: min(44vh, 104vw);
+    --ch: min(36vh, 104vw);
     height: var(--ch);
     width: calc(var(--ch) * var(--arm, 0.46));
     aspect-ratio: auto;

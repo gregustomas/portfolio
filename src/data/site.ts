@@ -62,7 +62,7 @@ export const services: Service[] = [
   {
     id: "e-shop",
     n: "02",
-    title: "E-shop",
+    title: "Tvorba e-shopu",
     short: "E-shop na míru, který prodává i ve tři ráno.",
     lead: "Platby kartou, Apple Pay i Google Pay, doprava na výdejní místa, zákaznické účty, kategorie a varianty produktů. A administrace, ve které objednávky, produkty i sklad zvládnete sami. Bez omezení šablon.",
     points: [
