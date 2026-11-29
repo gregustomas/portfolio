@@ -788,18 +788,6 @@ figure {
   object-fit: cover;
   object-position: top;
 }
-.cyl-domain {
-  position: absolute;
-  left: 1rem;
-  bottom: 1rem;
-  padding: 0.4rem 0.8rem;
-  border-radius: 999px;
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: var(--ink);
-  background: rgb(255 255 255 / 0.9);
-  backdrop-filter: blur(8px);
-}
 
 .cyl-info {
   position: relative;

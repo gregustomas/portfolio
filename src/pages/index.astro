@@ -114,7 +114,6 @@ const why = [
             projects.map((p, i) => (
               <a href={`/reference/${p.slug}`} class="cyl-card" style={`--i: ${i}; --ar: ${(p.desktop.width / p.desktop.height).toFixed(4)}; --arm: ${(p.mobile.width / p.mobile.height).toFixed(4)}`} data-cursor="Detail" aria-label={`Reference ${p.name}`}>
                 <ProjectShot project={p} eager={i === 0} width={1100} />
-                <span class="cyl-domain">{p.domain}</span>
               </a>
             ))
           }
