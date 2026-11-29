@@ -1144,6 +1144,35 @@ figure {
 .case-open .browser-view {
   flex: 1;
 }
+/* no parallax here, so no overscan: show the shot from its very top */
+.case-open .browser-view img,
+.case-desktop .browser-view img {
+  inset: 0;
+  height: 100%;
+}
+/* desktop version under the text — phones only (desktop shows the phone mockup instead) */
+.case-desktop {
+  display: none;
+}
+@media (max-width: 799px) {
+  /* keep the browser bar out from under the fixed nav */
+  .case-open-stage {
+    padding: 76px 12px 12px;
+  }
+  .case-cols .phone {
+    display: none;
+  }
+  .case-desktop {
+    display: block;
+    margin-top: 1.5rem;
+  }
+  .case-desktop .browser-view {
+    aspect-ratio: var(--ar);
+  }
+  .case-desktop .browser-bar {
+    height: 34px;
+  }
+}
 .case-cols {
   display: grid;
   grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
@@ -1349,12 +1378,19 @@ figure {
     --r: calc(var(--card-w) * 2);
     height: calc(100vh + (var(--n) - 1) * 60vh);
   }
-  /* phones: breathing room between the controls, the screenshot and the project details */
+  /* phones: the card fills the space between the controls and the project details, minus a
+     fixed margin, and the cylinder radius follows the card width so neighbours stay close */
   .cyl-stage {
     row-gap: 1rem;
   }
+  .cyl-viewport {
+    container-type: size;
+  }
+  .cyl-ring {
+    --ch: min(100cqh - 5rem, 150vw);
+    --r: calc(var(--ch) * 0.47 * 2.4);
+  }
   .cyl-card {
-    --ch: min(36vh, 104vw);
     height: var(--ch);
     width: calc(var(--ch) * var(--arm, 0.46));
     aspect-ratio: auto;

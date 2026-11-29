@@ -405,13 +405,14 @@ export function initMotion() {
   /* ---------- Case study: the browser window zooms up to full screen ---------- */
   document.querySelectorAll<HTMLElement>("[data-open]").forEach((section) => {
     const frame = section.querySelector<HTMLElement>(".browser")!;
-    const small = () => (window.innerWidth < 800 ? 0.9 : 0.7);
+    const phone = () => window.innerWidth < 800;
     gsap.timeline({
       scrollTrigger: { trigger: section, start: "top bottom", end: "bottom bottom", scrub: 0.9, invalidateOnRefresh: true },
     }).fromTo(
       frame,
-      { scale: small, borderRadius: 36 },
-      { scale: 1, borderRadius: 0, ease: "power2.inOut" },
+      { scale: () => (phone() ? 0.9 : 0.7), borderRadius: 36 },
+      // phones: the frame stays a rounded window below the nav (see .case-open-stage padding)
+      { scale: 1, borderRadius: () => (phone() ? 24 : 0), ease: "power2.inOut" },
     );
   });
 

@@ -57,7 +57,7 @@ const ogUrl = new URL(og.src, Astro.site).href;
   <!-- the screenshot window opens up to full screen as you scroll -->
   <section class="case-open" data-open>
     <div class="case-open-stage">
-      <BrowserFrame img={p.desktop} alt={`Úvodní stránka webu ${p.domain}`} domain={p.domain} widths={[900, 1600, 2400]} sizes="100vw" eager parallax={false} />
+      <BrowserFrame img={p.desktop} mobile={p.mobile} alt={`Úvodní stránka webu ${p.domain}`} domain={p.domain} widths={[900, 1600, 2400]} sizes="100vw" eager parallax={false} />
     </div>
   </section>
 
@@ -77,6 +77,10 @@ const ogUrl = new URL(og.src, Astro.site).href;
       </div>
       <figure class="phone" data-clip>
         <Image src={p.mobile} alt={`Web ${p.domain} na mobilu`} widths={[400, 800]} sizes="(min-width: 800px) 360px, 80vw" data-parallax />
+      </figure>
+      <!-- phones already saw the mobile shot full screen above, so here they get the desktop version, whole -->
+      <figure class="case-desktop" data-clip>
+        <BrowserFrame img={p.desktop} alt={`Web ${p.domain} na počítači`} domain={p.domain} widths={[400, 800, 1200]} sizes="100vw" parallax={false} />
       </figure>
     </div>
   </section>
