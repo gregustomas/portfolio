@@ -1,0 +1,64 @@
+---
+import { contact, nav, services, social } from "../../data/site";
+
+interface Props {
+  cta?: boolean;
+}
+const { cta = true } = Astro.props;
+const year = new Date().getFullYear();
+---
+
+<!-- Dark footer that sits under the page; the page lifts away to reveal it. -->
+<footer class="footer">
+  <div class="wrap footer-inner">
+    {
+      cta && (
+        <section class="footer-cta">
+          <div>
+            <p class="eyebrow">Další krok</p>
+            <h2 class="footer-title" data-split>
+              Máte projekt? <br />
+              Pojďme <span class="footer-window" data-keep aria-hidden="true"><video data-src="/media/cta-city.mp4" poster="/media/cta-city.jpg" muted loop playsinline preload="none" /></span> ho rozjet.
+            </h2>
+          </div>
+          <a href="/kontakt" class="footer-circle" data-magnetic>
+            <span>
+              Nezávazná
+              <br />
+              konzultace
+            </span>
+            <i aria-hidden="true">→</i>
+          </a>
+        </section>
+      )
+    }
+
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <p class="footer-logo">Tomáš Greguš<span class="nav-dot" aria-hidden="true"></span></p>
+        <p>Tvorba webů, e-shopů a systémů na míru. Navrhnu, napíšu, postavím a dostanu na Google.</p>
+        <p class="footer-contact">
+          <a href={`mailto:${contact.email}`}>{contact.email}</a>
+          <a href={contact.phoneHref}>{contact.phone}</a>
+        </p>
+      </div>
+      <div class="footer-col">
+        <p class="footer-h">Stránky</p>
+        {nav.map((n) => <a href={n.href}>{n.label}</a>)}
+      </div>
+      <div class="footer-col">
+        <p class="footer-h">Služby</p>
+        {services.map((s) => <a href={`/sluzby#${s.id}`}>{s.title}</a>)}
+      </div>
+      <div class="footer-col">
+        <p class="footer-h">Sítě</p>
+        {social.map((s) => <a href={s.href} target="_blank" rel="noopener">{s.label} ↗</a>)}
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© {year} Tomáš Greguš</span>
+      <a href="#" class="footer-top">Zpět nahoru ↑</a>
+    </div>
+  </div>
+</footer>

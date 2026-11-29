@@ -1,0 +1,32 @@
+---
+// Live-site hero screenshot: the phone capture on small screens, the desktop one elsewhere.
+import { getImage } from "astro:assets";
+import type { Project } from "../../data/site";
+
+interface Props {
+  project: Project;
+  eager?: boolean;
+  /** ~displayed width of the desktop image in CSS px (for srcset) */
+  width?: number;
+}
+const { project: p, eager = false, width = 1400 } = Astro.props;
+
+const [d1, d2, m1] = await Promise.all([
+  getImage({ src: p.desktop, width, format: "webp" }),
+  getImage({ src: p.desktop, width: Math.min(width * 2, 2880), format: "webp" }),
+  getImage({ src: p.mobile, width: 800, format: "webp" }),
+]);
+---
+
+<picture>
+  <source media="(max-width: 799px)" srcset={m1.src} />
+  <source srcset={`${d1.src} 1x, ${d2.src} 2x`} />
+  <img
+    src={d1.src}
+    alt={`Úvodní stránka webu ${p.name}`}
+    width={p.desktop.width}
+    height={p.desktop.height}
+    loading={eager ? "eager" : "lazy"}
+    decoding="async"
+  />
+</picture>

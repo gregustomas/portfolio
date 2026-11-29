@@ -1,0 +1,48 @@
+---
+import { nav } from "../../data/site";
+
+const path = Astro.url.pathname.replace(/\/$/, "") || "/";
+const isActive = (href: string) => path === href || path.startsWith(href + "/");
+---
+
+<header class="nav">
+  <a href="/" class="nav-logo" aria-label="Tomáš Greguš, úvod">
+    Tomáš Greguš<span class="nav-dot" aria-hidden="true"></span>
+  </a>
+
+  <nav class="nav-links" aria-label="Hlavní navigace">
+    {
+      nav.map((item) => (
+        <a href={item.href} class:list={["nav-link", { "is-active": isActive(item.href) }]} aria-current={isActive(item.href) ? "page" : undefined}>
+          {item.label}
+        </a>
+      ))
+    }
+  </nav>
+
+  <a href="/kontakt" class="btn btn-dark btn-sm nav-cta" data-magnetic>Nezávazná konzultace</a>
+
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu">
+    <span class="sr-only">Menu</span>
+    <i></i><i></i>
+  </button>
+</header>
+
+<div class="menu" id="mobile-menu" hidden>
+  <nav aria-label="Mobilní navigace">
+    {nav.map((item) => <a href={item.href} class="menu-link">{item.label}</a>)}
+  </nav>
+  <a href="/kontakt" class="btn btn-dark">Nezávazná konzultace</a>
+</div>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>(".nav-toggle")!;
+  const menu = document.querySelector<HTMLElement>("#mobile-menu")!;
+  toggle.addEventListener("click", () => {
+    const open = toggle.getAttribute("aria-expanded") !== "true";
+    toggle.setAttribute("aria-expanded", String(open));
+    document.documentElement.classList.toggle("menu-open", open);
+    if (open) menu.hidden = false;
+    else setTimeout(() => (menu.hidden = true), 500);
+  });
+</script>

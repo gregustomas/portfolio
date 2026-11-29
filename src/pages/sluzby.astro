@@ -1,0 +1,69 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+import ServiceReel from "../components/site/ServiceReel.astro";
+import { faq, services, steps } from "../data/site";
+import { breadcrumbs, faqPage, servicesSchema } from "../data/seo";
+---
+
+<SiteLayout
+  title="Tvorba webů, e-shopů a rezervačních systémů"
+  description="Web na klíč, e-shop na míru nebo rezervační systém. Design, texty, SEO, platby, doprava i administrace. Jak spolupráce probíhá a kolik stojí."
+  schema={[...servicesSchema(), faqPage(), breadcrumbs([{ name: "Služby", path: "/sluzby" }])]}
+>
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow" data-reveal>Služby</p>
+      <h1 class="h1" data-split>Tvorba webů, e-shopů <span class="muted">a systémů na míru.</span></h1>
+      <p class="lead" data-reveal data-delay="0.4">
+        Prezentační web, který vás dostane na Google. E-shop, který prodává bez vás. Systém, který za vás odbaví
+        rezervace a sklad. Všechno navrhnu, napíšu, postavím a spustím sám.
+      </p>
+      <nav class="anchor-chips" aria-label="Služby na stránce" data-reveal="stagger" data-delay="0.5">
+        {services.map((s) => <a href={`#${s.id}`}>{s.title}</a>)}
+      </nav>
+    </div>
+  </section>
+
+  <ServiceReel anchors />
+
+  <section class="section">
+    <div class="wrap">
+      <header class="section-head">
+        <div>
+          <p class="eyebrow">Postup</p>
+          <h2 class="h2" data-split>Od hovoru <span class="muted">k prvním poptávkám.</span></h2>
+        </div>
+      </header>
+      <ol class="process" data-reveal="stagger">
+        {
+          steps.map((s) => (
+            <li>
+              <span class="process-n">{s.n}</span>
+              <h3>{s.title}</h3>
+              <p>{s.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 0">
+    <div class="wrap faq">
+      <div>
+        <p class="eyebrow">Časté otázky</p>
+        <h2 class="h2" data-split style="margin-top: 1.4rem">Na co se ptáte nejčastěji.</h2>
+      </div>
+      <div class="faq-list" data-reveal="stagger">
+        {
+          faq.map((f) => (
+            <details class="faq-item" name="faq">
+              <summary>{f.q}</summary>
+              <p>{f.a}</p>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</SiteLayout>

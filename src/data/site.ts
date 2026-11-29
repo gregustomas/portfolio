@@ -1,0 +1,299 @@
+import type { ImageMetadata } from "astro";
+import tiskDesktop from "../assets/hero-portfolio/3dtiskdesign-hero-desktop.png";
+import tiskMobile from "../assets/hero-portfolio/3dtiskdesign-hero-mobile.png";
+import voskDesktop from "../assets/hero-portfolio/jsemzvosku-hero-desktop.png";
+import voskMobile from "../assets/hero-portfolio/jsemzvosku-hero-mobile.png";
+import sikDesktop from "../assets/hero-portfolio/kadernictvi-sik-hero-desktop.png";
+import sikMobile from "../assets/hero-portfolio/kadernictvi-sik-hero-mobile.png";
+import profiDesktop from "../assets/hero-portfolio/profimyti-hero-desktop.png";
+import profiMobile from "../assets/hero-portfolio/profimyti-hero-mobile.png";
+
+export const social = [
+  { label: "Instagram", href: "https://www.instagram.com/tomasgregus1/" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/tomas-gregus/" },
+  { label: "GitHub", href: "https://github.com/gregustomas" },
+];
+
+export const nav = [
+  { label: "Úvod", href: "/" },
+  { label: "Služby", href: "/sluzby" },
+  { label: "Reference", href: "/reference" },
+  { label: "Kontakt", href: "/kontakt" },
+];
+
+/** public contact details (both were already published on the previous version of the site) */
+export const contact = {
+  email: "tomas@tomasgregus.cz",
+  phone: "+420 737 863 412",
+  phoneHref: "tel:+420737863412",
+};
+
+export type Service = {
+  id: string;
+  n: string;
+  title: string;
+  short: string;
+  lead: string;
+  points: string[];
+  video: string;
+  /** a real project that proves it */
+  proof: { label: string; href: string };
+};
+
+export const services: Service[] = [
+  {
+    id: "tvorba-webu",
+    n: "01",
+    title: "Tvorba webů",
+    short: "Web, díky kterému vás najdou a ozvou se.",
+    lead: "Web na klíč od domény po první poptávku. Navrhnu design, napíšu texty, postavím rychlý web a nastavím SEO, profil na Googlu i firemní e-maily. O nic technického se nestaráte.",
+    points: [
+      "Design a tvorba webu",
+      "Obsah a texty",
+      "SEO",
+      "Výkon a rychlost",
+      "Profil firmy na Googlu",
+      "Hosting a doména",
+      "Firemní e-maily",
+    ],
+    video: "web-typing",
+    proof: { label: "3DTiskDesign: přes 300 nových konverzí", href: "/reference/3dtiskdesign" },
+  },
+  {
+    id: "e-shop",
+    n: "02",
+    title: "E-shop",
+    short: "E-shop na míru, který prodává i ve tři ráno.",
+    lead: "Platby kartou, Apple Pay i Google Pay, doprava na výdejní místa, zákaznické účty, kategorie a varianty produktů. A administrace, ve které objednávky, produkty i sklad zvládnete sami. Bez omezení šablon.",
+    points: [
+      "Platby",
+      "Doprava a výdejní místa",
+      "Uživatelské účty",
+      "Vlastní administrace",
+      "Kategorie a varianty",
+      "Zabezpečení",
+      "SEO",
+    ],
+    video: "seo-scroll",
+    proof: { label: "jsemzvosku.cz: PageSpeed 92 na mobilu", href: "/reference/jsemzvosku" },
+  },
+  {
+    id: "systemy",
+    n: "03",
+    title: "Tvorba systémů",
+    short: "Software na míru, který za vás udělá rutinu.",
+    lead: "Rezervace, které se plní samy. Sklad, který se odečte s každou objednávkou. Klienti a jejich historie na jednom místě. Blog, který upravíte bez programátora. Systém postavím podle toho, jak opravdu pracujete.",
+    points: ["Rezervační systémy", "Správa klientů", "Správa skladu", "Blogové systémy"],
+    video: "systems-inventory",
+    proof: { label: "Kadeřnictví Šik: rezervace běží samy", href: "/reference/kadernictvi-sik" },
+  },
+];
+
+export type Project = {
+  slug: string;
+  name: string;
+  url: string;
+  domain: string;
+  /** hero screenshot of the live site */
+  desktop: ImageMetadata;
+  mobile: ImageMetadata;
+  services: string[];
+  tagline: string;
+  /** <title> of the case study page */
+  seoTitle: string;
+  summary: string;
+  about: string;
+  did: string[];
+  highlight: { value: string; label: string };
+  stats: { value: string; label: string }[];
+};
+
+// Facts only from src/content/websites/*.json and the live sites' own hero sections — nothing invented.
+export const projects: Project[] = [
+  {
+    slug: "3dtiskdesign",
+    name: "3DTiskDesign",
+    url: "https://3dtiskdesign.cz/",
+    domain: "3dtiskdesign.cz",
+    desktop: tiskDesktop,
+    mobile: tiskMobile,
+    services: ["Tvorba webu", "Značka", "SEO", "Google Ads"],
+    tagline: "3D tisk na zakázku",
+    seoTitle: "3DTiskDesign: web, SEO a Google Ads pro 3D tisk",
+    summary: "Web, značka a kampaně pro 3D tisk na zakázku. Výsledek: přes 300 nových konverzí.",
+    about:
+      "3DTiskDesign tiskne na zakázku od prototypů po sériovou výrobu a doručuje po celé republice. Dostal jsem celé zadání: navrhl jsem web ve Figmě, postavil ho na WordPressu, sjednotil vizuál značky a nastavil SEO. Pak jsem rozjel kampaně v Google Ads s CTR 6,6 % a dál se starám o hosting, doménu i správu webu. Web je ve vyhledávání v první desítce a přinesl přes 300 nových konverzí.",
+    did: [
+      "Návrh ve Figmě a web na WordPressu",
+      "Jednotný vizuál značky",
+      "SEO a optimalizace pro vyhledávače",
+      "Kampaně v Google Ads",
+      "Hosting, doména a průběžná správa",
+    ],
+    highlight: { value: "300+", label: "nových konverzí" },
+    stats: [
+      { value: "300+", label: "nových konverzí" },
+      { value: "6,6 %", label: "CTR v Google Ads" },
+      { value: "Top 10", label: "ve vyhledávání" },
+    ],
+  },
+  {
+    slug: "jsemzvosku",
+    name: "jsemzvosku.cz",
+    url: "https://jsemzvosku.cz/",
+    domain: "jsemzvosku.cz",
+    desktop: voskDesktop,
+    mobile: voskMobile,
+    services: ["E-shop na míru", "Vlastní administrace", "Správa skladu", "SEO"],
+    tagline: "Ručně dělané sójové svíčky",
+    seoTitle: "jsemzvosku.cz: e-shop na míru s vlastní administrací",
+    summary: "E-shop na míru bez krabicové platformy. Platby, doprava, faktury i sklad běží samy.",
+    about:
+      "Značka ručně dělaných sójových svíček potřebovala e-shop, který nebude svázaný šablonou. Postavil jsem ho od nuly na Next.js, Supabase a Cloudflare. Katalog s variantami velikostí a dárkovými sadami, skládání vlastního dárkového boxu, nákup bez registrace, platby kartou, Apple Pay i Google Pay, doprava přes Zásilkovnu nebo osobní odběr a automatické faktury. Sklad se odečítá tak, že se jeden kus nikdy neprodá dvakrát, a celý obchod hlídá přes 3 300 automatických testů.",
+    did: [
+      "E-shop na míru (Next.js, Supabase, Cloudflare)",
+      "Platby přes Comgate, Apple Pay a Google Pay",
+      "Doprava přes Zásilkovnu a osobní odběr",
+      "Automatická fakturace přes Fakturoid",
+      "Vlastní administrace a hlídání skladu",
+      "Skládání dárkových boxů",
+      "Transakční e-maily a design značky",
+      "Optimalizace rychlosti a SEO",
+    ],
+    highlight: { value: "92", label: "PageSpeed na mobilu" },
+    stats: [
+      { value: "92", label: "PageSpeed na mobilu" },
+      { value: "100", label: "SEO, přístupnost a osvědčené postupy v Lighthouse" },
+      { value: "3 300+", label: "automatických testů" },
+    ],
+  },
+  {
+    slug: "kadernictvi-sik",
+    name: "Kadeřnictví Šik",
+    url: "https://kadernictvi-sik.cz/",
+    domain: "kadernictvi-sik.cz",
+    desktop: sikDesktop,
+    mobile: sikMobile,
+    services: ["Tvorba webu", "Rezervační systém", "Místní SEO"],
+    tagline: "Pánské kadeřnictví, Bystřice pod Hostýnem",
+    seoTitle: "Kadeřnictví Šik: web s online rezervacemi a místní SEO",
+    summary: "Web s online rezervacemi, díky kterému je salon v místním hledání v Top 5.",
+    about:
+      "Pánské kadeřnictví v centru Bystřice pod Hostýnem potřebovalo, aby ho lidé z okolí našli a mohli se objednat bez telefonování. Navrhl jsem web ve Figmě, postavil ho na WordPressu a napojil rezervační systém, takže objednávky běží plně automaticky. K tomu firemní e-maily a místní SEO. Salon je dnes v místním hledání v Top 5 a z Googlu má přes 430 prokliků ročně.",
+    did: ["Návrh ve Figmě a web na WordPressu", "Online rezervační systém", "Místní SEO", "Firemní e-maily"],
+    highlight: { value: "Top 5", label: "v místním hledání" },
+    stats: [
+      { value: "Top 5", label: "v místním hledání" },
+      { value: "6,8 %", label: "průměrné CTR z Googlu" },
+      { value: "430+", label: "prokliků z hledání ročně" },
+    ],
+  },
+  {
+    slug: "profimyti",
+    name: "Profimytí",
+    url: "https://profimyti.cz/",
+    domain: "profimyti.cz",
+    desktop: profiDesktop,
+    mobile: profiMobile,
+    services: ["Úprava webu", "Texty", "Místní SEO"],
+    tagline: "Čištění fasád, střech a dlažeb",
+    seoTitle: "Profimytí: web, texty a místní SEO pro čištění fasád",
+    summary: "Z hotové šablony web, který firmu dostal do první desítky místního hledání.",
+    about:
+      "Profimytí čistí fasády, střechy a dlažby. Web stál na hotové šabloně, ze které jsem udělal nástroj pro získávání zakázek: napsal jsem nové texty, upravil šablonu na míru a nastavil místní SEO, hosting i firemní e-maily. Web je teď v místních výsledcích v první desítce a organická návštěvnost roste. Na SEO dál pracuji, aby byl web připravený na hlavní sezónu.",
+    did: ["Úprava šablony na míru", "Nové texty webu", "Místní SEO", "Hosting a firemní e-maily", "Průběžná optimalizace"],
+    highlight: { value: "Top 10", label: "v místních výsledcích" },
+    stats: [
+      { value: "Top 10", label: "v místních výsledcích" },
+      { value: "↗", label: "rostoucí organická návštěvnost" },
+    ],
+  },
+];
+
+export const steps = [
+  {
+    n: "01",
+    title: "Konzultace zdarma",
+    text: "Krátký nezávazný hovor. Zjistím, co prodáváte, kdo jsou vaši zákazníci a co má nový web, e-shop nebo systém přinést.",
+  },
+  {
+    n: "02",
+    title: "Návrh a nabídka",
+    text: "Navrhnu strukturu, obsah a design a pošlu konkrétní cenu. Než napíšu první řádek kódu, víte, co dostanete a kolik to stojí.",
+  },
+  {
+    n: "03",
+    title: "Vývoj a testování",
+    text: "Postavím řešení, napíšu texty a nastavím SEO i měření. Všechno otestuji na mobilu i na počítači.",
+  },
+  {
+    n: "04",
+    title: "Spuštění a péče",
+    text: "Spustíme, pošlu web do Googlu a dál se starám o hosting, zabezpečení i další vylepšení.",
+  },
+];
+
+export const faq = [
+  {
+    q: "Kolik stojí tvorba webu nebo e-shopu?",
+    a: "Záleží na rozsahu: kolik stránek nebo produktů, jestli potřebujete texty a co se má napojit (platby, doprava, fakturace). Po krátké konzultaci vám pošlu konkrétní nabídku, bez překvapení na konci.",
+  },
+  {
+    q: "Jak dlouho tvorba webu trvá?",
+    a: "Záleží na rozsahu a na tom, jak rychle se domluvíme na obsahu. Prezentační web je hotový dřív než e-shop nebo systém na míru. Konkrétní termín spuštění dostanete v nabídce.",
+  },
+  {
+    q: "Na čem weby a e-shopy stavíte?",
+    a: "Podle toho, co web potřebuje. Prezentační weby stavím na WordPressu, aby šly snadno upravovat. E-shopy a systémy na míru programuji v Next.js nebo Astru s databází Supabase a provozem na Cloudflare, stejně jako jsemzvosku.cz.",
+  },
+  {
+    q: "Proč e-shop na míru a ne hotová platforma?",
+    a: "Hotová platforma je dobrý start. E-shop na míru dává smysl, když potřebujete vlastní procesy, napojení na platební bránu, dopravce a fakturaci nebo maximální rychlost. Na jsemzvosku.cz běží platby přes Comgate, doprava přes Zásilkovnu a faktury přes Fakturoid automaticky.",
+  },
+  {
+    q: "Předěláte i můj stávající web?",
+    a: "Ano. Profimytí jsem z hotové šablony předělal na web s novými texty a místním SEO, který je teď v první desítce místního hledání. Podíváme se, jestli se vyplatí stávající web vylepšit, nebo postavit nový.",
+  },
+  {
+    q: "Musím mít připravené texty a fotky?",
+    a: "Nemusíte. Texty napíšu tak, aby dávaly smysl lidem i Googlu. Fotky použijeme vaše, nebo vybereme vhodné.",
+  },
+  {
+    q: "Postaráte se o doménu, hosting a e-maily?",
+    a: "Ano. Vyřeším doménu, hosting i firemní e-maily, abyste se o techniku nemuseli starat.",
+  },
+  {
+    q: "Pomůžete s profilem firmy na Googlu?",
+    a: "Ano. Založím nebo vyladím profil firmy na Googlu, aby vás lidé našli v Mapách a v místním hledání. Kadeřnictví Šik je díky místnímu SEO v Top 5.",
+  },
+  {
+    q: "Zvládnu web, e-shop nebo systém spravovat sám?",
+    a: "Ano. Každý web, e-shop i systém má přehlednou administraci, ve které upravíte texty, produkty, objednávky i rezervace bez programátora.",
+  },
+  {
+    q: "Jak rychle uvidím výsledky z Googlu?",
+    a: "SEO je běh na delší trať a výsledky obvykle přicházejí postupně v řádu měsíců. Proto ho stavím do webu od začátku a hned nastavím měření, takže vidíte každý posun.",
+  },
+];
+
+/** the three beats after the camera flies through the hero window: one fact each, backed by a live project */
+export const benefits = [
+  {
+    title: "Vysoký výkon.",
+    stat: { value: "92", label: "PageSpeed na mobilu", source: "jsemzvosku.cz" },
+    text: "Weby a e-shopy, které se načtou dřív, než zákazník ztratí trpělivost. A v Lighthouse plných 100 za SEO.",
+    video: "hero-city",
+  },
+  {
+    title: "Vidět na Googlu.",
+    stat: { value: "Top 5", label: "v místním hledání", source: "Kadeřnictví Šik" },
+    text: "SEO stavím do webu od první řádky, ne až po spuštění. Výsledek: přes 430 prokliků z Googlu ročně.",
+    video: "cta-city",
+  },
+  {
+    title: "Noví zákazníci.",
+    stat: { value: "300+", label: "nových konverzí", source: "3DTiskDesign" },
+    text: "Každá stránka vede k telefonu, formuláři nebo košíku. Web, který prodává, ne jen existuje.",
+    video: "ads-traffic",
+  },
+];

@@ -1,57 +1,212 @@
 ---
-import ProfileCard from "../components/ProfileCard.astro";
-import Hero from "../sections/Hero.astro";
-import Layout from "../layouts/Layout.astro";
-import Projects from "../sections/Projects.astro";
-import Skills from "../sections/Skills.astro";
-import Contacts from "../sections/Contacts.astro";
-import Websites from "../sections/Websites.astro";
+import SiteLayout from "../layouts/SiteLayout.astro";
+import ProjectShot from "../components/site/ProjectShot.astro";
+import ServiceReel from "../components/site/ServiceReel.astro";
+import { benefits, projects } from "../data/site";
+import { projectList } from "../data/seo";
+
+// every number links back to a live project (src/data/site.ts)
+const stats = [
+  { value: "300+", label: "nových konverzí z webu a kampaní", source: "3DTiskDesign" },
+  { value: "Top 5", label: "v místním hledání na Googlu", source: "Kadeřnictví Šik" },
+  { value: "430+", label: "prokliků z Googlu ročně", source: "Kadeřnictví Šik" },
+  { value: "92", label: "PageSpeed e-shopu na mobilu", source: "jsemzvosku.cz" },
+];
+
+const why = [
+  {
+    n: "01",
+    title: "Jeden člověk od návrhu po Google",
+    text: "Mluvíte přímo s tím, kdo web navrhne, napíše, naprogramuje i dostane na Google. Nic se neztratí mezi obchodníkem, grafikem a programátorem.",
+  },
+  {
+    n: "02",
+    title: "Rychlost a SEO od první řádky",
+    text: "E-shop jsemzvosku.cz má na mobilu PageSpeed 92 a v Lighthouse 100 za SEO. Rychlost a technické SEO nejsou doplněk po spuštění, stavím na nich od začátku.",
+  },
+  {
+    n: "03",
+    title: "Výsledky černé na bílém",
+    text: "Napojím měření, takže víte, kolik lidí přišlo, odkud a kolik z nich se ozvalo. Proto u každé reference najdete konkrétní čísla.",
+  },
+];
 ---
 
-<Layout title="Tomáš Greguš | Frontend developer">
-  <div
-    class="grid my-10 grid-cols-1 md:grid-cols-2 gap-8 md:gap-0 max-w-7xl mx-auto p-4 md:p-8 md:pt-20 text-base md:text-lg"
-  >
-    <aside class="md:sticky md:top-20 md:mt-5 h-fit">
-      <ProfileCard />
-    </aside>
+<SiteLayout
+  title="home"
+  description="Tvorba webů, e-shopů a systémů na míru, které vás dostanou na Google. Design, texty, SEO i hosting od jednoho člověka. Podívejte se na reálné výsledky."
+  schema={[projectList()]}
+>
+  <!-- HERO: the window sits inside the headline. Scrolling flies the camera through it. -->
+  <section class="fly" data-fly>
+    <div class="fly-stage">
+      <div class="fly-scene">
+        {
+          benefits.map((b, i) =>
+            i === 0 ? (
+              <video class="fly-bg" src={`/media/${b.video}.mp4`} poster={`/media/${b.video}.jpg`} autoplay muted loop playsinline preload="auto" />
+            ) : (
+              <video class="fly-bg" data-src={`/media/${b.video}.mp4`} poster={`/media/${b.video}.jpg`} muted loop playsinline preload="none" />
+            ),
+          )
+        }
+        <div class="fly-slides">
+          {
+            benefits.map((b, i) => (
+              <div class="fly-slide">
+                <p class="eyebrow">Proč web ode mě · {String(i + 1).padStart(2, "0")} / {String(benefits.length).padStart(2, "0")}</p>
+                <p class="fly-slide-title">{b.title}</p>
+                <p class="fly-slide-stat">
+                  <b>{b.stat.value}</b>
+                  <span>{b.stat.label}<small>{b.stat.source}</small></span>
+                </p>
+                <p class="fly-slide-text">{b.text}</p>
+              </div>
+            ))
+          }
+        </div>
+      </div>
 
-    <main class="grid grid-cols-1 gap-20">
-      <Hero />
-      <Websites />
-      <Skills />
-      <Projects />
-      <Contacts />
-    </main>
-  </div>
-</Layout>
+      <div class="fly-wall">
+        <div class="wrap fly-inner">
+          <div class="fly-top" data-reveal="stagger">
+            <h1 class="eyebrow">Tvorba webů, e-shopů a systémů na míru</h1>
+            <p class="small-label">Pro firmy, které chtějí víc poptávek</p>
+          </div>
 
-<script>
-  import { gsap } from "gsap";
-  import { ScrollTrigger } from "gsap/ScrollTrigger";
+          <p class="fly-title" data-split data-delay="0.15">
+            Weby, které <br /><span class="fly-window" data-keep aria-hidden="true"></span> si na sebe <br /><span class="muted">vydělají.</span>
+          </p>
 
-  gsap.registerPlugin(ScrollTrigger);
+          <div class="fly-bottom" data-reveal="stagger" data-delay="0.7">
+            <p class="lead">
+              Navrhnu, napíšu a postavím web, e-shop nebo systém na míru a postarám se, aby vás lidé našli na Googlu. Od domény po první poptávku.
+            </p>
+            <div class="ctas">
+              <a href="/kontakt" class="btn btn-dark" data-magnetic>Chci nový web <span aria-hidden="true">→</span></a>
+              <a href="#prace" class="btn btn-light">Ukázky práce</a>
+            </div>
+          </div>
 
-  const sections = document.querySelectorAll(".reveal");
+        </div>
+      </div>
+    </div>
+  </section>
 
-  sections.forEach((section) => {
-    gsap.fromTo(
-      section,
-      {
-        opacity: 0,
-        y: 30, // Sekce vyjede o 30px nahoru
-      },
-      {
-        opacity: 1,
-        y: 0,
-        duration: 1,
-        ease: "power2.out",
-        scrollTrigger: {
-          trigger: section,
-          start: "top 85%", // Animace začne, když je vršek sekce v 85% výšky okna
-          toggleActions: "play none none none", // Přehraje se jen jednou
-        },
-      },
-    );
-  });
-</script>
+  <!-- WORK: a cylinder of live sites; info swaps around the front card -->
+  <section class="cyl" id="prace" data-cyl style={`--n: ${projects.length}`} aria-labelledby="prace-title">
+    <div class="cyl-stage">
+      <header class="wrap cyl-head">
+        <div>
+          <p class="eyebrow">Reference</p>
+          <h2 class="cyl-title" id="prace-title">Weby, které už <span class="muted">vydělávají.</span></h2>
+        </div>
+        <div class="cyl-nav">
+          <p class="cyl-count"><b class="cyl-i">01</b> / {String(projects.length).padStart(2, "0")}</p>
+          <button class="round-btn cyl-prev" type="button" aria-label="Předchozí projekt">←</button>
+          <button class="round-btn cyl-next" type="button" aria-label="Další projekt">→</button>
+        </div>
+      </header>
+
+      <div class="cyl-viewport">
+        <div class="cyl-ring">
+          {
+            projects.map((p, i) => (
+              <a href={`/reference/${p.slug}`} class="cyl-card" style={`--i: ${i}; --ar: ${(p.desktop.width / p.desktop.height).toFixed(4)}; --arm: ${(p.mobile.width / p.mobile.height).toFixed(4)}`} data-cursor="Detail" aria-label={`Reference ${p.name}`}>
+                <ProjectShot project={p} eager={i === 0} width={1100} />
+                <span class="cyl-domain">{p.domain}</span>
+              </a>
+            ))
+          }
+        </div>
+      </div>
+
+      <div class="wrap cyl-info">
+        {
+          projects.map((p, i) => (
+            <div class:list={["cyl-meta", { "is-active": i === 0 }]} aria-hidden={i !== 0 ? "true" : "false"}>
+              <div class="cyl-meta-l">
+                <p class="small-label">{p.tagline}</p>
+                <h3 class="cyl-name">{p.name}</h3>
+              </div>
+              <div class="cyl-meta-c">
+                <p class="body-muted">{p.summary}</p>
+                <ul class="chips">
+                  {p.services.map((s) => (
+                    <li>{s}</li>
+                  ))}
+                </ul>
+              </div>
+              <div class="cyl-meta-r">
+                <p class="cyl-hl">{p.highlight.value}</p>
+                <p class="small-label">{p.highlight.label}</p>
+                <a href={`/reference/${p.slug}`} class="link-arrow" tabindex={i === 0 ? undefined : -1}>
+                  Detail projektu <span aria-hidden="true">→</span>
+                </a>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="section" style="padding-bottom: 0">
+    <div class="wrap">
+      <header class="section-head">
+        <div>
+          <p class="eyebrow">Služby</p>
+          <h2 class="h2" data-split>Tři služby. <span class="muted">Jeden cíl: víc zákazníků.</span></h2>
+        </div>
+        <a href="/sluzby" class="link-arrow">Všechny služby <span aria-hidden="true">→</span></a>
+      </header>
+    </div>
+  </section>
+  <ServiceReel />
+
+  <!-- RESULTS -->
+  <section class="section" style="padding-top: 0">
+    <div class="wrap">
+      <div class="stats-card" data-reveal>
+        <p class="eyebrow">Výsledky</p>
+        <h2 class="h2" style="margin-top: 1.4rem">Čísla, ne sliby.</h2>
+        <p class="body-muted" style="margin-top: 1.2rem; max-width: 46ch">Výsledky z webů, které jsem postavil a které dnes pro své majitele pracují.</p>
+        <dl class="stats">
+          {
+            stats.map((s) => (
+              <div class="stat">
+                <dt class="stat-value">{s.value}</dt>
+                <dd class="stat-label">{s.label}</dd>
+                <dd class="stat-source">{s.source}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY -->
+  <section class="section" style="padding-top: 0">
+    <div class="wrap">
+      <header class="section-head" data-reveal>
+        <div>
+          <p class="eyebrow">Jak pracuji</p>
+          <h2 class="h2">Méně řečí. <span class="muted">Víc zákazníků.</span></h2>
+        </div>
+      </header>
+      <div class="why" data-reveal>
+        {
+          why.map((w) => (
+            <article class="why-item">
+              <p class="why-n">{w.n}</p>
+              <h3 class="h3">{w.title}</h3>
+              <p class="body-muted">{w.text}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</SiteLayout>

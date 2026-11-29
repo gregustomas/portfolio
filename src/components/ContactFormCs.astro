@@ -1,0 +1,58 @@
+<form id="contact-form" action="/api/contact" method="POST" class="cf">
+  <div class="cf-row">
+    <label class="cf-field">
+      <span>Jméno</span>
+      <input type="text" name="name" required maxlength="100" autocomplete="name" placeholder="Jan Novák" />
+    </label>
+    <label class="cf-field">
+      <span>E-mail</span>
+      <input type="email" name="email" required maxlength="200" autocomplete="email" placeholder="jan@firma.cz" />
+    </label>
+  </div>
+
+  <label class="cf-field">
+    <span>S čím potřebujete pomoct?</span>
+    <textarea name="message" required maxlength="5000" rows="4" placeholder="Nový web, e-shop, rezervační systém… stačí pár vět."></textarea>
+  </label>
+
+  <!-- Honeypot for bots, hidden from people and screen readers -->
+  <input type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true" hidden />
+
+  <div class="cf-foot">
+    <button type="submit" class="btn btn-solid">Odeslat poptávku <span aria-hidden="true">→</span></button>
+    <p data-status role="status" aria-live="polite" class="cf-status"></p>
+  </div>
+</form>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>("#contact-form");
+  const status = form?.querySelector<HTMLElement>("[data-status]");
+  const button = form?.querySelector<HTMLButtonElement>("button[type=submit]");
+  const label = button?.innerHTML ?? "";
+
+  form?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (!status || !button) return;
+
+    button.disabled = true;
+    button.textContent = "Odesílám…";
+    status.textContent = "";
+    status.dataset.state = "";
+
+    try {
+      const res = await fetch(form.action, { method: "POST", body: new FormData(form) });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || "Odeslání se nepovedlo.");
+
+      form.reset();
+      status.textContent = "Děkuji, poptávka je odeslaná. Brzy se ozvu.";
+      status.dataset.state = "ok";
+    } catch (err) {
+      status.textContent = err instanceof Error ? err.message : "Odeslání se nepovedlo.";
+      status.dataset.state = "error";
+    } finally {
+      button.disabled = false;
+      button.innerHTML = label;
+    }
+  });
+</script>

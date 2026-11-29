@@ -1,0 +1,47 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+import ContactFormCs from "../components/ContactFormCs.astro";
+import { contact, social } from "../data/site";
+import { breadcrumbs } from "../data/seo";
+---
+
+<SiteLayout
+  title="Kontakt: nezávazná konzultace k webu nebo e-shopu"
+  description="Napište mi pár vět o své firmě nebo zavolejte. Domluvíme nezávaznou konzultaci a pošlu vám konkrétní nabídku na web, e-shop nebo systém na míru."
+  schema={[breadcrumbs([{ name: "Kontakt", path: "/kontakt" }])]}
+  footerCta={false}
+>
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow" data-reveal>Kontakt</p>
+      <h1 class="h1" data-split>Pojďme to <span class="muted">probrat.</span></h1>
+      <p class="lead" data-reveal data-delay="0.4">
+        Napište mi pár vět o své firmě, nebo rovnou zavolejte. Domluvíme krátký hovor a řeknu vám, co by vašemu webu
+        nejvíc pomohlo. Konzultace je zdarma a k ničemu vás nezavazuje.
+      </p>
+    </div>
+  </section>
+
+  <section class="wrap contact-grid" style="padding-bottom: var(--section)">
+    <div class="form-card" data-reveal>
+      <ContactFormCs />
+    </div>
+    <aside data-reveal data-delay="0.15">
+      <p class="eyebrow">Přímo</p>
+      <div class="contact-direct">
+        <a href={`mailto:${contact.email}`}>{contact.email}</a>
+        <a href={contact.phoneHref}>{contact.phone}</a>
+      </div>
+      <p class="eyebrow">Co bude dál</p>
+      <ol class="next-steps">
+        <li><div><strong>Ozvu se</strong><span>Přečtu si vaši zprávu a odpovím e-mailem.</span></div></li>
+        <li><div><strong>Krátký hovor</strong><span>Probereme, co děláte a co od webu čekáte. Nezávazně.</span></div></li>
+        <li><div><strong>Konkrétní nabídka</strong><span>Pošlu vám návrh řešení, konkrétní cenu a termín.</span></div></li>
+      </ol>
+      <p class="eyebrow">Sítě</p>
+      <div class="social-links" style="margin-top: 1.2rem">
+        {social.map((s) => <a href={s.href} target="_blank" rel="noopener" class="btn btn-light btn-sm">{s.label} ↗</a>)}
+      </div>
+    </aside>
+  </section>
+</SiteLayout>

@@ -1,0 +1,60 @@
+---
+import { services } from "../../data/site";
+
+interface Props {
+  /** services page: scenes get ids (#e-shop, …) and no "detail" links */
+  anchors?: boolean;
+}
+const { anchors = false } = Astro.props;
+const total = String(services.length).padStart(2, "0");
+// on /sluzby the services sit right under the page h1
+const Title = anchors ? "h2" : "h3";
+---
+
+<!-- Film strip: the section pins and the services drive past like scenes. -->
+<section class="reel" data-reel aria-label="Služby">
+  <div class="reel-stage">
+    <div class="wrap reel-top">
+      <p class="eyebrow">Služby</p>
+      <div class="reel-meta" aria-hidden="true">
+        <span class="reel-count"><b class="reel-i">01</b> / {total}</span>
+        <span class="reel-bar"><i></i></span>
+      </div>
+    </div>
+
+    <div class="reel-track">
+      {
+        services.map((s) => (
+          <article class="reel-scene" id={anchors ? s.id : undefined}>
+            <div class="reel-media">
+              <video data-src={`/media/${s.video}.mp4`} poster={`/media/${s.video}.jpg`} muted loop playsinline preload="none" />
+            </div>
+            <div class="reel-text">
+              <p class="reel-n">
+                {s.n} <span>/ {total}</span>
+              </p>
+              <Title class="reel-title">{s.title}</Title>
+              <p class="reel-short">{s.short}</p>
+              <p class="body-muted">{s.lead}</p>
+              <ul class="chip-list">
+                {s.points.map((p) => (
+                  <li>{p}</li>
+                ))}
+              </ul>
+              <div class="reel-links">
+                {!anchors && (
+                  <a href={`/sluzby#${s.id}`} class="link-arrow">
+                    Detail služby <span aria-hidden="true">→</span>
+                  </a>
+                )}
+                <a href={s.proof.href} class="reel-proof">
+                  {s.proof.label} <span aria-hidden="true">→</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

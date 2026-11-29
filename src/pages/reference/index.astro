@@ -1,0 +1,49 @@
+---
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import BrowserFrame from "../../components/site/BrowserFrame.astro";
+import { projects } from "../../data/site";
+import { breadcrumbs, projectList } from "../../data/seo";
+---
+
+<SiteLayout
+  title="Reference: ukázky webů, e-shopů a systémů"
+  description="Weby, e-shopy a rezervační systémy, které jsem postavil a dostal na Google. Reálné výsledky: Top 5 v místním hledání, 300+ konverzí, PageSpeed 92."
+  schema={[projectList(), breadcrumbs([{ name: "Reference", path: "/reference" }])]}
+>
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow" data-reveal>Reference</p>
+      <h1 class="h1" data-split>Reference. <span class="muted">Weby, které už pracují.</span></h1>
+      <p class="lead" data-reveal data-delay="0.4">
+        E-shop na míru, weby s rezervacemi i kampaně v Google Ads. U každého projektu najdete, co přesně jsem
+        udělal a jaká čísla to přineslo.
+      </p>
+    </div>
+  </section>
+
+  <section class="wrap ref-list" style="padding-bottom: var(--section)">
+    {
+      projects.map((p, i) => (
+        <a href={`/reference/${p.slug}`} class="ref-item" data-cursor="Detail">
+          <div data-clip>
+            <BrowserFrame img={p.desktop} alt={`Úvodní stránka webu ${p.domain}: ${p.tagline}`} domain={p.domain} sizes="(min-width: 800px) 56vw, 100vw" />
+          </div>
+          <div class="ref-info">
+            <p class="small-label">
+              ({String(i + 1).padStart(2, "0")}) {p.domain}
+            </p>
+            <h2 class="h2">{p.name}</h2>
+            <p class="body-muted">{p.summary}</p>
+            <ul class="chips">
+              {p.services.map((s) => (
+                <li>{s}</li>
+              ))}
+            </ul>
+            <p class="ref-hl"><b>{p.highlight.value}</b> {p.highlight.label}</p>
+            <span class="link-arrow">Celý projekt <span aria-hidden="true">→</span></span>
+          </div>
+        </a>
+      ))
+    }
+  </section>
+</SiteLayout>

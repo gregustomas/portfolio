@@ -1,0 +1,115 @@
+---
+import { Image } from "astro:assets";
+import BrowserFrame from "../../components/site/BrowserFrame.astro";
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import { getImage } from "astro:assets";
+import { projects, type Project } from "../../data/site";
+import { breadcrumbs, caseStudy } from "../../data/seo";
+
+export function getStaticPaths() {
+  return projects.map((project, i) => ({
+    params: { slug: project.slug },
+    props: { project, index: i, next: projects[(i + 1) % projects.length] },
+  }));
+}
+
+interface Props {
+  project: Project;
+  index: number;
+  next: Project;
+}
+const { project: p, index, next } = Astro.props;
+// the case study's own social preview: the client's hero, 1200 wide
+const og = await getImage({ src: p.desktop, width: 1200, format: "jpg" });
+const ogUrl = new URL(og.src, Astro.site).href;
+---
+
+<SiteLayout
+  title={p.seoTitle}
+  description={`${p.summary} Podívejte se, co přesně jsem udělal a jaká čísla to přineslo.`}
+  image={ogUrl}
+  ogType="article"
+  schema={[caseStudy(p.slug, ogUrl), breadcrumbs([{ name: "Reference", path: "/reference" }, { name: p.name, path: `/reference/${p.slug}` }])]}
+>
+  <section class="page-hero">
+    <div class="wrap">
+      <p data-reveal><a href="/reference" class="link-arrow">← Všechny reference</a></p>
+      <p class="eyebrow" style="margin-top: 3rem" data-reveal>Reference {String(index + 1).padStart(2, "0")} · {p.tagline}</p>
+      <h1 class="h1" data-split>{p.name}</h1>
+      <p class="lead" data-reveal data-delay="0.3">{p.summary}</p>
+      <dl class="case-meta" data-reveal="stagger" data-delay="0.4">
+        <div>
+          <dt>Služby</dt>
+          <dd>{p.services.join(", ")}</dd>
+        </div>
+        <div>
+          <dt>Web</dt>
+          <dd><a href={p.url} target="_blank" rel="noopener" class="link-arrow">{p.domain} ↗</a></dd>
+        </div>
+        <div>
+          <dt>Výsledek</dt>
+          <dd>{p.stats[0].value} {p.stats[0].label}</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- the screenshot window opens up to full screen as you scroll -->
+  <section class="case-open" data-open>
+    <div class="case-open-stage">
+      <BrowserFrame img={p.desktop} alt={`Úvodní stránka webu ${p.domain}`} domain={p.domain} widths={[900, 1600, 2400]} sizes="100vw" eager parallax={false} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap case-cols">
+      <div class="case-text">
+        <div>
+          <p class="eyebrow">O projektu</p>
+          <p class="lead" style="margin-top: 1.6rem" data-reveal>{p.about}</p>
+        </div>
+        <div>
+          <p class="eyebrow">Co jsem udělal</p>
+          <ul class="checklist" style="margin-top: 1.6rem" data-reveal="stagger">
+            {p.did.map((d) => <li>{d}</li>)}
+          </ul>
+        </div>
+      </div>
+      <figure class="phone" data-clip>
+        <Image src={p.mobile} alt={`Web ${p.domain} na mobilu`} widths={[400, 800]} sizes="(min-width: 800px) 360px, 80vw" data-parallax />
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 0">
+    <div class="wrap">
+      <div class="stats-card">
+        <p class="eyebrow">Výsledky</p>
+        <dl class="case-stats stats" style="margin-top: 2.5rem">
+          {
+            p.stats.map((s) => (
+              <div class="stat">
+                <dt class="stat-value">{s.value}</dt>
+                <dd class="stat-label">{s.label}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 0">
+    <div class="wrap case-cta">
+      <p class="h3">Chcete podobné výsledky?</p>
+      <a href="/kontakt" class="btn btn-dark" data-magnetic>Nezávazná konzultace <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <a href={`/reference/${next.slug}`} class="next-project" data-cursor="Další">
+      <p class="eyebrow">Další reference</p>
+      <p class="h1">{next.name} →</p>
+    </a>
+  </section>
+</SiteLayout>
