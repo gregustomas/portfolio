@@ -1593,6 +1593,7 @@ figure {
 @media (max-width: 899px) {
   /* phones: no pin, the scenes simply follow each other */
   .reel-stage {
+    display: block;
     height: auto;
     padding: 0 0 var(--section);
     overflow: visible;
@@ -1600,14 +1601,19 @@ figure {
   .reel-meta {
     display: none;
   }
+  /* heights follow the content here: the desktop 100% chain (stage → track → scene) has
+     nothing fixed to resolve against on phones and blew each scene up to ~2500px */
   .reel-track {
     flex-direction: column;
     width: 100%;
+    height: auto;
     gap: 3.5rem;
   }
   .reel-scene {
     width: 100%;
+    height: auto;
     grid-template-columns: 1fr;
+    align-items: start;
     gap: 1.6rem;
   }
   .reel-media {
