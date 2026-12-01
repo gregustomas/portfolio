@@ -85,7 +85,7 @@ export const services: Service[] = [
     lead: "Rezervace, které se plní samy. Sklad, který se odečte s každou objednávkou. Klienti a jejich historie na jednom místě. Blog, který upravíte bez programátora. Systém postavím podle toho, jak opravdu pracujete.",
     points: ["Rezervační systémy", "Správa klientů", "Správa skladu", "Blogové systémy"],
     video: "systems-inventory",
-    proof: { label: "Kadeřnictví Šik: rezervace běží samy", href: "/reference/kadernictvi-sik" },
+    proof: { label: "jsemzvosku.cz: sklad a administrace na míru", href: "/reference/jsemzvosku" },
   },
 ];
 
@@ -174,13 +174,13 @@ export const projects: Project[] = [
     domain: "kadernictvi-sik.cz",
     desktop: sikDesktop,
     mobile: sikMobile,
-    services: ["Tvorba webu", "Rezervační systém", "Místní SEO"],
+    services: ["Tvorba webu", "Místní SEO", "Firemní e-maily"],
     tagline: "Pánské kadeřnictví, Bystřice pod Hostýnem",
-    seoTitle: "Kadeřnictví Šik: web s online rezervacemi a místní SEO",
-    summary: "Web s online rezervacemi, díky kterému je salon v místním hledání v Top 5.",
+    seoTitle: "Kadeřnictví Šik: web a místní SEO pro pánské kadeřnictví",
+    summary: "Web pro pánské kadeřnictví, díky kterému je salon v místním hledání v Top 5.",
     about:
-      "Pánské kadeřnictví v centru Bystřice pod Hostýnem potřebovalo, aby ho lidé z okolí našli a mohli se objednat bez telefonování. Navrhl jsem web ve Figmě, postavil ho na WordPressu a napojil rezervační systém, takže objednávky běží plně automaticky. K tomu firemní e-maily a místní SEO. Salon je dnes v místním hledání v Top 5 a z Googlu má přes 430 prokliků ročně.",
-    did: ["Návrh ve Figmě a web na WordPressu", "Online rezervační systém", "Místní SEO", "Firemní e-maily"],
+      "Pánské kadeřnictví v centru Bystřice pod Hostýnem potřebovalo, aby ho lidé z okolí našli a snadno se objednali. Navrhl jsem web ve Figmě a postavil ho na WordPressu tak, aby telefon i e-mail na salon byly vždy po ruce. K tomu firemní e-maily a místní SEO. Salon je dnes v místním hledání v Top 5 a z Googlu má přes 430 prokliků ročně.",
+    did: ["Návrh ve Figmě a web na WordPressu", "Místní SEO", "Firemní e-maily"],
     highlight: { value: "Top 5", label: "v místním hledání" },
     stats: [
       { value: "Top 5", label: "v místním hledání" },
