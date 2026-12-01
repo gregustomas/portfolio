@@ -410,9 +410,9 @@ export function initMotion() {
       scrollTrigger: { trigger: section, start: "top bottom", end: "bottom bottom", scrub: 0.9, invalidateOnRefresh: true },
     }).fromTo(
       frame,
-      { scale: () => (phone() ? 0.9 : 0.7), borderRadius: 36 },
-      // phones: the frame stays a rounded window below the nav (see .case-open-stage padding)
-      { scale: 1, borderRadius: () => (phone() ? 24 : 0), ease: "power2.inOut" },
+      { scale: () => (phone() ? 0.9 : 0.72), borderRadius: 36 },
+      // it ends as a rounded window that shows the whole shot (see .case-open-stage)
+      { scale: 1, borderRadius: 24, ease: "power2.inOut" },
     );
   });
 

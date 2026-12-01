@@ -1252,6 +1252,8 @@ figure {
   position: relative;
   height: 180vh;
 }
+/* the window grows only as far as the whole shot still fits on screen: it keeps the
+   screenshot's own aspect ratio, so nothing is cropped on wide monitors or on phones */
 .case-open-stage {
   position: sticky;
   top: 0;
@@ -1259,17 +1261,17 @@ figure {
   height: 100svh;
   display: grid;
   place-items: center;
+  padding: clamp(5rem, 11vh, 6.5rem) var(--pad) clamp(1.25rem, 4vh, 2.5rem);
   overflow: hidden;
+  container-type: size;
 }
 .case-open .browser {
-  width: 100%;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
+  --bar: 44px;
+  width: min(100cqw, (100cqh - var(--bar)) * var(--ar));
   will-change: transform;
 }
 .case-open .browser-view {
-  flex: 1;
+  aspect-ratio: var(--ar);
 }
 /* no parallax here, so no overscan: show the shot from its very top */
 .case-open .browser-view img,
@@ -1282,9 +1284,15 @@ figure {
   display: none;
 }
 @media (max-width: 799px) {
-  /* keep the browser bar out from under the fixed nav */
+  /* keep the browser bar out from under the fixed nav; phones show the portrait shot */
   .case-open-stage {
-    padding: 76px 12px 12px;
+    padding: 76px 16px 16px;
+  }
+  .case-open .browser {
+    width: min(100cqw, (100cqh - var(--bar)) * var(--arm, var(--ar)));
+  }
+  .case-open .browser-view {
+    aspect-ratio: var(--arm, var(--ar));
   }
   .case-cols .phone {
     display: none;

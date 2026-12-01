@@ -23,7 +23,10 @@ const mobileSrc = mobile
   : null;
 ---
 
-<div class:list={["browser", className]} style={`--ar: ${(img.width / img.height).toFixed(4)}`}>
+<div
+  class:list={["browser", className]}
+  style={`--ar: ${(img.width / img.height).toFixed(4)}${mobile ? `; --arm: ${(mobile.width / mobile.height).toFixed(4)}` : ""}`}
+>
   <div class="browser-bar" aria-hidden="true">
     <span class="browser-dots"><i></i><i></i><i></i></span>
     <span class="browser-url">
