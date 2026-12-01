@@ -32,6 +32,8 @@ export type Place = {
 const wiki = (title: string) => `https://cs.wikipedia.org/wiki/${encodeURIComponent(title.replace(/ /g, "_"))}`;
 
 export const BASE = "Bystřice pod Hostýnem";
+/** the seat, Mrlínek 23, is the village right next to Bystřice */
+export const SEAT = "Mrlínek u Bystřice pod Hostýnem";
 
 export const places: Place[] = [
   {
@@ -44,7 +46,7 @@ export const places: Place[] = [
     description:
       "Tvorba webů, e-shopů a systémů přímo z Bystřice pod Hostýnem. Kadeřnictví Šik, Profimytí i 3DTiskDesign už díky webu získávají zákazníky z Googlu.",
     short: "Domovské město. Tři reference přímo tady.",
-    drive: "Sídlím přímo tady",
+    drive: "Sídlím hned vedle, v Mrlínku",
     lead: "Bystřice je moje domovské město. Weby tu dělám pro firmy, které znám z ulice, a tři z nich dnes díky webu získávají zákazníky z Googlu.",
     meet: "Sejdeme se osobně, klidně ještě tento týden. V kavárně na náměstí, u vás ve firmě nebo v provozovně. Ukážu vám, jak si vedou weby, které jsem tu postavil, včetně čísel z Googlu.",
     local: [
@@ -65,7 +67,7 @@ export const places: Place[] = [
     faq: [
       {
         q: "Jste opravdu z Bystřice pod Hostýnem?",
-        a: "Ano. Sídlím v Bystřici a pracuji tu pro místní firmy: Kadeřnictví Šik, Profimytí i 3DTiskDesign. Na schůzku za vámi přijdu osobně.",
+        a: "Ano. Sídlím v Mrlínku hned vedle Bystřice a pracuji tu pro místní firmy: Kadeřnictví Šik, Profimytí i 3DTiskDesign. Na schůzku za vámi přijdu osobně.",
       },
       {
         q: "Vyplatí se malé firmě vlastní web, když má profil na Googlu?",

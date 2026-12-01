@@ -1933,6 +1933,9 @@ main {
   font-size: 0.88rem;
   color: rgb(244 244 241 / 0.5);
 }
+.footer-top {
+  white-space: nowrap;
+}
 .footer-top:hover {
   color: #fff;
 }

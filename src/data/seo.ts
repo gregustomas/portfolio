@@ -1,5 +1,5 @@
 import { contact, faq, projects, services, social } from "./site";
-import { BASE, places, type Place } from "./places";
+import { places, type Place } from "./places";
 
 export const SITE = "https://tomasgregus.cz";
 export const BRAND = "Tomáš Greguš";
@@ -28,11 +28,12 @@ export const cityNode = (p: Place) => ({
 /** home region first, then the towns with their own page, then the rest of the country */
 const areaServed = () => [KRAJE["Zlínský kraj"], ...places.map(cityNode), { "@type": "Country", name: "Česko" }];
 
-/** service-area business: the town only, no street address */
+/** registered seat; the same address as on Firmy.cz and in the footer */
 const address = {
   "@type": "PostalAddress",
-  addressLocality: BASE,
-  postalCode: "768 61",
+  streetAddress: contact.seat.street,
+  addressLocality: contact.seat.town,
+  postalCode: contact.seat.zip,
   addressRegion: "Zlínský kraj",
   addressCountry: "CZ",
 };

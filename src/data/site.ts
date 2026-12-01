@@ -27,6 +27,8 @@ export const contact = {
   phone: "+420 737 863 412",
   phoneHref: "tel:+420737863412",
   ico: "24541508",
+  /** registered seat (sídlo), required on the site next to the IČO */
+  seat: { street: "Mrlínek 23", town: "Mrlínek", zip: "768 61" },
 };
 
 export type Service = {

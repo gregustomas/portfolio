@@ -45,7 +45,7 @@ const how = [
                 <span class="small-label">{p.region}</span>
                 <h2 class="place-name">{p.name}</h2>
                 <p class="body-muted">{p.short}</p>
-                <span class="place-drive">{p.slug === "bystrice-pod-hostynem" ? "Sídlo" : `${p.drive} z ${BASE}`}</span>
+                <span class="place-drive">{p.slug === "bystrice-pod-hostynem" ? p.drive : `${p.drive} z ${BASE}`}</span>
                 <span class="link-arrow">
                   Tvorba webů {p.name} <span aria-hidden="true">→</span>
                 </span>

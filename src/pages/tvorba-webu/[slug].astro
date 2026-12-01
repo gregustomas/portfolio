@@ -1,7 +1,7 @@
 ---
 import SiteLayout from "../../layouts/SiteLayout.astro";
 import BrowserFrame from "../../components/site/BrowserFrame.astro";
-import { BASE, placeBySlug, places, type Place } from "../../data/places";
+import { SEAT, placeBySlug, places, type Place } from "../../data/places";
 import { contact, projects, services } from "../../data/site";
 import { breadcrumbs, faqPage, placeService } from "../../data/seo";
 
@@ -42,7 +42,7 @@ const near = p.near.map(placeBySlug);
       <dl class="case-meta" data-reveal="stagger" data-delay="0.5">
         <div>
           <dt>Sídlo</dt>
-          <dd>{BASE}</dd>
+          <dd>{SEAT}</dd>
         </div>
         <div>
           <dt>Dojezd</dt>
