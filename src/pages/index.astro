@@ -3,6 +3,7 @@ import SiteLayout from "../layouts/SiteLayout.astro";
 import ProjectShot from "../components/site/ProjectShot.astro";
 import ServiceReel from "../components/site/ServiceReel.astro";
 import { benefits, projects } from "../data/site";
+import { places } from "../data/places";
 import { projectList } from "../data/seo";
 
 // every number links back to a live project (src/data/site.ts)
@@ -34,7 +35,7 @@ const why = [
 
 <SiteLayout
   title="home"
-  description="Tvorba webů, e-shopů a systémů na míru, které vás dostanou na Google. Design, texty, SEO i hosting od jednoho člověka. Podívejte se na reálné výsledky."
+  description="Tvorba webů, e-shopů a systémů na míru z Bystřice pod Hostýnem. Zlín, Kroměříž, Holešov i celá ČR. Design, texty, SEO i hosting od jednoho člověka."
   schema={[projectList()]}
 >
   <!-- HERO: the window sits inside the headline. Scrolling flies the camera through it. -->
@@ -71,7 +72,7 @@ const why = [
         <div class="wrap fly-inner">
           <div class="fly-top" data-reveal="stagger">
             <h1 class="eyebrow">Tvorba webů, e-shopů a systémů na míru</h1>
-            <p class="small-label">Pro firmy, které chtějí víc poptávek</p>
+            <p class="small-label">Zlínský kraj a celá ČR</p>
           </div>
 
           <p class="fly-title" data-split data-delay="0.15">
@@ -205,6 +206,24 @@ const why = [
             </article>
           ))
         }
+      </div>
+    </div>
+  </section>
+
+  <!-- WHERE: the home region, with a link to every town page -->
+  <section class="section" style="padding-top: 0">
+    <div class="wrap">
+      <div class="stats-card" data-reveal>
+        <p class="eyebrow">Kde působím</p>
+        <h2 class="h2" style="margin-top: 1.4rem">Z Bystřice pod Hostýnem. <span class="muted">Pro celou republiku.</span></h2>
+        <p class="body-muted" style="margin-top: 1.2rem; max-width: 52ch">
+          Za firmami ze Zlínského kraje a okolí rád přijedu osobně. Kadeřnictví Šik, Profimytí i 3DTiskDesign jsou přímo
+          z Bystřice. Po celé ČR pracuji online.
+        </p>
+        <nav class="anchor-chips" aria-label="Tvorba webů podle měst">
+          {places.map((p) => <a href={`/tvorba-webu/${p.slug}`}>Tvorba webů {p.name}</a>)}
+        </nav>
+        <p style="margin-top: 2rem"><a href="/tvorba-webu" class="link-arrow">Celý Zlínský kraj a okolí <span aria-hidden="true">→</span></a></p>
       </div>
     </div>
   </section>

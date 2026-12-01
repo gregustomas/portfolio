@@ -1,0 +1,84 @@
+---
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import { BASE, morePlaces, places } from "../../data/places";
+import { breadcrumbs, placeList } from "../../data/seo";
+
+const how = [
+  {
+    title: "Profil na Googlu a Firmy.cz",
+    text: "V místním hledání rozhoduje hlavně profil firmy: správná kategorie, otevírací doba, fotky a pravidelné recenze. Kromě Googlu nastavím i Firmy.cz, protože v Česku pořád hledá spousta lidí přes Seznam a Mapy.cz.",
+  },
+  {
+    title: "Stránka pro každou službu",
+    text: "Kdo hledá „čištění fasád Zlín“, chce stránku o čištění fasád, ne úvodní stránku o všem. Každá hlavní služba dostane vlastní stránku s městy, kde ji nabízíte.",
+  },
+  {
+    title: "Rychlost a měření",
+    text: "Web se musí načíst na mobilu za pár sekund, jinak lidé odejdou ke konkurenci. A napojím měření, takže uvidíte, kolik lidí přišlo z Googlu a kolik z nich zavolalo.",
+  },
+];
+---
+
+<SiteLayout
+  title="Tvorba webů ve Zlínském kraji a okolí"
+  description="Weby, e-shopy a systémy pro firmy ze Zlína, Kroměříže, Holešova, Valmezu, Vsetína, Přerova, Hranic i Bystřice pod Hostýnem. A online po celé ČR."
+  schema={[placeList(), breadcrumbs([{ name: "Zlínský kraj a okolí", path: "/tvorba-webu" }])]}
+>
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow" data-reveal>Kde působím</p>
+      <h1 class="h1" data-split>Tvorba webů <span class="muted">ve Zlínském kraji a okolí.</span></h1>
+      <p class="lead" data-reveal data-delay="0.4">
+        Sídlím v Bystřici pod Hostýnem, mezi Zlínem, Kroměříží, Přerovem a Valašskem. Za firmami z okolí rád přijedu
+        osobně, po celé republice pracuji online.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 0">
+    <div class="wrap">
+      <ul class="places" data-reveal="stagger">
+        {
+          places.map((p) => (
+            <li>
+              <a href={`/tvorba-webu/${p.slug}`} class="place-card">
+                <span class="small-label">{p.region}</span>
+                <h2 class="place-name">{p.name}</h2>
+                <p class="body-muted">{p.short}</p>
+                <span class="place-drive">{p.slug === "bystrice-pod-hostynem" ? "Sídlo" : `${p.drive} z ${BASE}`}</span>
+                <span class="link-arrow">
+                  Tvorba webů {p.name} <span aria-hidden="true">→</span>
+                </span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="body-muted places-more" data-reveal>
+        Pracuji i pro firmy z dalších míst: {morePlaces.join(", ")} a odkudkoli z ČR.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 0">
+    <div class="wrap">
+      <header class="section-head" data-reveal>
+        <div>
+          <p class="eyebrow">Místní SEO</p>
+          <h2 class="h2">Jak vás najdou <span class="muted">lidé z okolí.</span></h2>
+        </div>
+      </header>
+      <div class="why" data-reveal>
+        {
+          how.map((h, i) => (
+            <article class="why-item">
+              <p class="why-n">{String(i + 1).padStart(2, "0")}</p>
+              <h3 class="h3">{h.title}</h3>
+              <p class="body-muted">{h.text}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</SiteLayout>

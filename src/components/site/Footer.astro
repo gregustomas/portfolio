@@ -1,5 +1,6 @@
 ---
 import { contact, nav, services, social } from "../../data/site";
+import { BASE, places } from "../../data/places";
 
 interface Props {
   cta?: boolean;
@@ -37,6 +38,7 @@ const year = new Date().getFullYear();
       <div class="footer-brand">
         <p class="footer-logo">Tomáš Greguš<span class="nav-dot" aria-hidden="true"></span></p>
         <p>Tvorba webů, e-shopů a systémů na míru. Navrhnu, napíšu, postavím a dostanu na Google.</p>
+        <p>{BASE}, Zlínský kraj. Osobně v okolí, online po celé ČR.</p>
         <p class="footer-contact">
           <a href={`mailto:${contact.email}`}>{contact.email}</a>
           <a href={contact.phoneHref}>{contact.phone}</a>
@@ -54,10 +56,14 @@ const year = new Date().getFullYear();
         <p class="footer-h">Sítě</p>
         {social.map((s) => <a href={s.href} target="_blank" rel="noopener">{s.label} ↗</a>)}
       </div>
+      <nav class="footer-places" aria-label="Tvorba webů podle měst">
+        <a href="/tvorba-webu">Tvorba webů ve Zlínském kraji:</a>
+        {places.map((p) => <a href={`/tvorba-webu/${p.slug}`}>{p.name}</a>)}
+      </nav>
     </div>
 
     <div class="footer-bottom">
-      <span>© {year} Tomáš Greguš</span>
+      <span>© {year} Tomáš Greguš · IČO {contact.ico} · Nejsem plátce DPH</span>
       <a href="#" class="footer-top">Zpět nahoru ↑</a>
     </div>
   </div>

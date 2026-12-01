@@ -1,0 +1,184 @@
+---
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import BrowserFrame from "../../components/site/BrowserFrame.astro";
+import { BASE, placeBySlug, places, type Place } from "../../data/places";
+import { contact, projects, services } from "../../data/site";
+import { breadcrumbs, faqPage, placeService } from "../../data/seo";
+
+export function getStaticPaths() {
+  return places.map((place) => ({ params: { slug: place.slug }, props: { place } }));
+}
+
+interface Props {
+  place: Place;
+}
+const { place: p } = Astro.props;
+const refs = p.refs.map((slug) => projects.find((x) => x.slug === slug)!);
+const near = p.near.map(placeBySlug);
+---
+
+<SiteLayout
+  title={p.title}
+  description={p.description}
+  schema={[
+    placeService(p),
+    faqPage(p.faq),
+    breadcrumbs([
+      { name: "Zlínský kraj a okolí", path: "/tvorba-webu" },
+      { name: p.name, path: `/tvorba-webu/${p.slug}` },
+    ]),
+  ]}
+>
+  <section class="page-hero">
+    <div class="wrap">
+      <p data-reveal><a href="/tvorba-webu" class="link-arrow">← Zlínský kraj a okolí</a></p>
+      <p class="eyebrow" style="margin-top: 3rem" data-reveal>Tvorba webů, e-shopů a systémů · {p.name}</p>
+      <h1 class="h1" data-split>Tvorba webů <span class="muted">{p.loc}.</span></h1>
+      <p class="lead" data-reveal data-delay="0.3">{p.lead}</p>
+      <div class="ctas" style="margin-top: 2.4rem" data-reveal data-delay="0.4">
+        <a href="/kontakt" class="btn btn-dark" data-magnetic>Nezávazná konzultace <span aria-hidden="true">→</span></a>
+        <a href={contact.phoneHref} class="btn btn-light">{contact.phone}</a>
+      </div>
+      <dl class="case-meta" data-reveal="stagger" data-delay="0.5">
+        <div>
+          <dt>Sídlo</dt>
+          <dd>{BASE}</dd>
+        </div>
+        <div>
+          <dt>Dojezd</dt>
+          <dd>{p.drive}</dd>
+        </div>
+        <div>
+          <dt>Spolupráce</dt>
+          <dd>Osobně i online</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 0">
+    <div class="wrap">
+      <header class="section-head" data-reveal>
+        <div>
+          <p class="eyebrow">{p.name}</p>
+          <h2 class="h2">Web pro firmy <span class="muted">{p.loc}.</span></h2>
+        </div>
+      </header>
+      <div class="why" data-reveal>
+        {
+          p.local.map((l, i) => (
+            <article class="why-item">
+              <p class="why-n">{String(i + 1).padStart(2, "0")}</p>
+              <h3 class="h3">{l.title}</h3>
+              <p class="body-muted">{l.text}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 0">
+    <div class="wrap">
+      <div class="stats-card" data-reveal>
+        <p class="eyebrow">Jak se potkáme</p>
+        <p class="lead place-meet">{p.meet}</p>
+        <div class="ctas" style="margin-top: 2.4rem">
+          <a href="/kontakt" class="btn btn-dark" data-magnetic>Domluvit schůzku <span aria-hidden="true">→</span></a>
+          <a href={`mailto:${contact.email}`} class="btn btn-light">{contact.email}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 0">
+    <div class="wrap">
+      <header class="section-head" data-reveal>
+        <div>
+          <p class="eyebrow">Služby</p>
+          <h2 class="h2">Co pro vás <span class="muted">udělám.</span></h2>
+        </div>
+        <a href="/sluzby" class="link-arrow">Všechny služby <span aria-hidden="true">→</span></a>
+      </header>
+      <div class="why" data-reveal>
+        {
+          services.map((s) => (
+            <article class="why-item">
+              <p class="why-n">{s.n}</p>
+              <h3 class="h3">
+                <a href={`/sluzby#${s.id}`}>{s.title}</a>
+              </h3>
+              <p class="body-muted">{s.short}</p>
+              <a href={`/sluzby#${s.id}`} class="link-arrow">
+                Detail služby <span aria-hidden="true">→</span>
+              </a>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 0">
+    <div class="wrap">
+      <header class="section-head" data-reveal>
+        <div>
+          <p class="eyebrow">Reference</p>
+          <h2 class="h2">Čísla, <span class="muted">ne sliby.</span></h2>
+        </div>
+        <a href="/reference" class="link-arrow">Všechny reference <span aria-hidden="true">→</span></a>
+      </header>
+    </div>
+    <div class="wrap ref-list">
+      {
+        refs.map((r) => (
+          <a href={`/reference/${r.slug}`} class="ref-item" data-cursor="Detail">
+            <div data-clip>
+              <BrowserFrame img={r.desktop} alt={`Úvodní stránka webu ${r.domain}: ${r.tagline}`} domain={r.domain} sizes="(min-width: 800px) 56vw, 100vw" />
+            </div>
+            <div class="ref-info">
+              <p class="small-label">{r.tagline}</p>
+              <h3 class="h2">{r.name}</h3>
+              <p class="body-muted">{r.summary}</p>
+              <p class="ref-hl">
+                <b>{r.highlight.value}</b> {r.highlight.label}
+              </p>
+              <span class="link-arrow">
+                Celý projekt <span aria-hidden="true">→</span>
+              </span>
+            </div>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 0">
+    <div class="wrap faq">
+      <div>
+        <p class="eyebrow">Časté otázky</p>
+        <h2 class="h2" data-split style="margin-top: 1.4rem">Na co se ptají firmy {p.loc}.</h2>
+      </div>
+      <div class="faq-list" data-reveal="stagger">
+        {
+          p.faq.map((f) => (
+            <details class="faq-item" name="faq">
+              <summary>{f.q}</summary>
+              <p>{f.a}</p>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 0">
+    <div class="wrap">
+      <p class="eyebrow">Pracuji i v okolí</p>
+      <nav class="anchor-chips" aria-label="Tvorba webů v okolí">
+        {near.map((n) => <a href={`/tvorba-webu/${n.slug}`}>Tvorba webů {n.name}</a>)}
+        <a href="/tvorba-webu">Všechna místa →</a>
+      </nav>
+    </div>
+  </section>
+</SiteLayout>

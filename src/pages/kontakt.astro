@@ -7,7 +7,7 @@ import { breadcrumbs } from "../data/seo";
 
 <SiteLayout
   title="Kontakt: nezávazná konzultace k webu nebo e-shopu"
-  description="Napište mi pár vět o své firmě nebo zavolejte. Domluvíme nezávaznou konzultaci a pošlu vám konkrétní nabídku na web, e-shop nebo systém na míru."
+  description="Napište mi pár vět o své firmě nebo zavolejte. Sídlím v Bystřici pod Hostýnem, za klienty ze Zlínského kraje přijedu osobně, po celé ČR pracuji online."
   schema={[breadcrumbs([{ name: "Kontakt", path: "/kontakt" }])]}
   footerCta={false}
 >
@@ -32,6 +32,11 @@ import { breadcrumbs } from "../data/seo";
         <a href={`mailto:${contact.email}`}>{contact.email}</a>
         <a href={contact.phoneHref}>{contact.phone}</a>
       </div>
+      <p class="eyebrow">Kde působím</p>
+      <p class="body-muted" style="margin: 1.2rem 0 3rem; max-width: 40ch">
+        Sídlím v Bystřici pod Hostýnem. Za firmami ze <a href="/tvorba-webu" class="link-arrow">Zlínského kraje a okolí</a> rád
+        přijedu osobně, po celé ČR pracuji online.
+      </p>
       <p class="eyebrow">Co bude dál</p>
       <ol class="next-steps">
         <li><div><strong>Ozvu se</strong><span>Přečtu si vaši zprávu a odpovím e-mailem.</span></div></li>

@@ -1,13 +1,13 @@
 ---
 import SiteLayout from "../layouts/SiteLayout.astro";
 import ServiceReel from "../components/site/ServiceReel.astro";
-import { faq, services, steps } from "../data/site";
+import { faq, pricing, services, steps } from "../data/site";
 import { breadcrumbs, faqPage, servicesSchema } from "../data/seo";
 ---
 
 <SiteLayout
   title="Tvorba webů, e-shopů a rezervačních systémů"
-  description="Web na klíč, e-shop na míru nebo rezervační systém. Design, texty, SEO, platby, doprava i administrace. Jak spolupráce probíhá a kolik stojí."
+  description="Web na klíč od 15 000 Kč včetně textů, SEO a hostingu. Systém na míru od 40 000 Kč, e-shop na míru od 60 000 Kč. Nejsem plátce DPH."
   schema={[...servicesSchema(), faqPage(), breadcrumbs([{ name: "Služby", path: "/sluzby" }])]}
 >
   <section class="page-hero">
@@ -20,11 +20,79 @@ import { breadcrumbs, faqPage, servicesSchema } from "../data/seo";
       </p>
       <nav class="anchor-chips" aria-label="Služby na stránce" data-reveal="stagger" data-delay="0.5">
         {services.map((s) => <a href={`#${s.id}`}>{s.title}</a>)}
+        <a href="#cenik">Ceník</a>
       </nav>
     </div>
   </section>
 
   <ServiceReel anchors />
+
+  <section class="section" id="cenik">
+    <div class="wrap">
+      <header class="section-head">
+        <div>
+          <p class="eyebrow">Ceník</p>
+          <h2 class="h2" data-split>Orientační ceny. <span class="muted">Bez DPH navíc.</span></h2>
+        </div>
+        <p class="lead" data-reveal>
+          Nejsem plátce DPH, takže uvedená cena je konečná. Přesnou částku vám pošlu po konzultaci zdarma.
+        </p>
+      </header>
+
+      <div class="pricing">
+        {
+          pricing.map((g) => (
+            <div class="price-group" id={`cenik-${g.id}`}>
+              <div class="price-intro" data-reveal>
+                <h3 class="h3">{g.title}</h3>
+                <p class="body-muted">{g.text}</p>
+                <ul class="price-includes">
+                  {g.includes.map((i) => (
+                    <li>{i}</li>
+                  ))}
+                </ul>
+              </div>
+
+              <div class="price-side">
+                <ul class="price-plans" data-reveal="stagger">
+                  {g.plans.map((p) => (
+                    <li class="price-card">
+                      <span class="small-label">{p.name}</span>
+                      <strong class="price">{p.price}</strong>
+                      <span class="price-scope">{p.scope}</span>
+                      {p.monthly && <span class="price-monthly">{p.monthly}</span>}
+                    </li>
+                  ))}
+                  {g.plans.length === 1 && (
+                    <li class="price-card price-card-cta">
+                      <span class="small-label">Nevíte, co potřebujete?</span>
+                      <p>Popište mi, jak pracujete, a navrhnu řešení i cenu.</p>
+                      <a class="btn btn-white btn-sm" href="/kontakt">
+                        Konzultace zdarma
+                      </a>
+                    </li>
+                  )}
+                </ul>
+
+                <div class="price-care" data-reveal>
+                  <span class="small-label">{g.care.label}</span>
+                  <dl>
+                    {g.care.items.map((c) => (
+                      <div>
+                        <dt>{c.price}</dt>
+                        <dd>{c.text}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                  {g.care.note && <p class="price-note">{g.care.note}</p>}
+                </div>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
 
   <section class="section">
     <div class="wrap">

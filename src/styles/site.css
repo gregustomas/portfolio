@@ -1057,6 +1057,145 @@ figure {
   color: var(--muted);
 }
 
+/* pricing: one row per kind of work, what's included on the left, the plans on the right */
+.pricing {
+  border-top: 1px solid var(--line);
+}
+.price-group {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: 2rem clamp(2rem, 6vw, 6rem);
+  padding-block: clamp(3rem, 7vh, 4.5rem);
+  border-bottom: 1px solid var(--line);
+  scroll-margin-top: 6rem;
+}
+.price-intro {
+  display: grid;
+  gap: 1rem;
+  align-content: start;
+}
+.price-intro .body-muted {
+  max-width: 34ch;
+}
+.price-includes {
+  display: grid;
+  gap: 0.55rem;
+  margin: 0.8rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.price-includes li {
+  display: flex;
+  gap: 0.7rem;
+  align-items: baseline;
+}
+.price-includes li::before {
+  content: "";
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+  background: var(--accent);
+  transform: translateY(-0.1em);
+}
+.price-side {
+  display: grid;
+  gap: 1.25rem;
+  align-content: start;
+}
+.price-plans {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13.5rem, 1fr));
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.price-card {
+  display: grid;
+  gap: 0.5rem;
+  align-content: start;
+  padding: 1.8rem;
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.price {
+  margin-top: 1.6rem;
+  font-family: var(--f-display);
+  font-size: clamp(1.7rem, 2.3vw, 2.2rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  white-space: nowrap;
+}
+.price-scope {
+  color: var(--ink-2);
+}
+.price-monthly {
+  margin-top: 0.6rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+.price-card-cta {
+  color: var(--surface);
+  background: var(--ink);
+}
+.price-card-cta .small-label {
+  color: rgb(244 244 241 / 0.6);
+}
+.price-card-cta p {
+  margin: 1.6rem 0 0.8rem;
+  color: rgb(244 244 241 / 0.85);
+}
+.price-card-cta .btn {
+  justify-self: start;
+}
+.price-care {
+  display: grid;
+  gap: 0.9rem;
+  padding: 1.6rem 1.8rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+}
+.price-care dl {
+  display: grid;
+  gap: 0.7rem;
+  margin: 0;
+}
+.price-care dl > div {
+  display: grid;
+  grid-template-columns: 9.5rem minmax(0, 1fr);
+  gap: 1rem;
+}
+.price-care dt {
+  font-weight: 700;
+  white-space: nowrap;
+}
+.price-care dd {
+  margin: 0;
+  color: var(--muted);
+}
+.price-note {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+
+@media (max-width: 1023px) {
+  .price-group {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 520px) {
+  .price-care dl > div {
+    grid-template-columns: 1fr;
+    gap: 0.2rem;
+  }
+}
+
 /* reference list */
 .ref-list {
   display: grid;
@@ -1905,4 +2044,81 @@ main {
   display: grid;
   gap: 0.2rem;
   margin-top: 1.2rem;
+}
+
+/* ---------- Places (/tvorba-webu) ---------- */
+.places {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.place-card {
+  display: grid;
+  gap: 0.9rem;
+  align-content: start;
+  height: 100%;
+  padding: 2rem;
+  border-radius: var(--radius);
+  background: var(--surface);
+  transition: transform 0.6s var(--ease), box-shadow 0.6s var(--ease);
+}
+.place-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 30px 60px rgb(0 0 0 / 0.06);
+}
+.place-name {
+  margin-top: 1.6rem;
+  font-family: var(--f-display);
+  font-weight: 700;
+  font-size: clamp(1.5rem, 2vw, 1.9rem);
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+}
+.place-drive {
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+.place-card .link-arrow {
+  /* long town names wrap: keep the arrow right after the text */
+  display: block;
+  margin-top: 0.6rem;
+}
+.places-more {
+  max-width: 70ch;
+  margin-top: 2.4rem;
+}
+.place-meet {
+  max-width: 44ch;
+  margin-top: 1.6rem;
+}
+
+/* towns in the footer: one quiet line of links */
+.footer-places {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1.1rem;
+  font-size: 0.88rem;
+  color: rgb(244 244 241 / 0.45);
+}
+.footer-places a {
+  color: rgb(244 244 241 / 0.7);
+  transition: color 0.2s ease;
+}
+.footer-places a:hover {
+  color: #fff;
+}
+
+@media (max-width: 1023px) {
+  .places {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 520px) {
+  .places {
+    grid-template-columns: 1fr;
+  }
 }

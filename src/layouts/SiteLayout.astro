@@ -21,7 +21,7 @@ interface Props {
 }
 
 const { title, description, image = "/og.png", schema = [], ogType = "website", footerCta = true } = Astro.props;
-const fullTitle = title === "home" ? `Tvorba webů, e-shopů a systémů na míru | ${BRAND}` : `${title} | ${BRAND}`;
+const fullTitle = title === "home" ? `Tvorba webů a e-shopů na míru, Zlínský kraj | ${BRAND}` : `${title} | ${BRAND}`;
 const path = Astro.url.pathname.replace(/\.html$/, "").replace(/\/(index)?$/, "") || "/";
 const canonical = new URL(path, SITE).href;
 const ogImage = image.startsWith("http") ? image : abs(image);

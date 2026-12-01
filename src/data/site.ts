@@ -26,6 +26,7 @@ export const contact = {
   email: "tomas@tomasgregus.cz",
   phone: "+420 737 863 412",
   phoneHref: "tel:+420737863412",
+  ico: "24541508",
 };
 
 export type Service = {
@@ -89,6 +90,98 @@ export const services: Service[] = [
   },
 ];
 
+export type PriceGroup = {
+  id: string;
+  title: string;
+  text: string;
+  includes: string[];
+  plans: { name: string; price: string; scope: string; monthly?: string }[];
+  care: { label: string; items: { price: string; text: string }[]; note?: string };
+};
+
+/** indicative prices, all final: not a VAT payer */
+export const pricing: PriceGroup[] = [
+  {
+    id: "weby",
+    title: "Prezentační weby",
+    text: "Rychlý web na klíč. Hosting máte v ceně natrvalo.",
+    includes: [
+      "Design a tvorba webu",
+      "Texty a SEO",
+      "Kontaktní formulář",
+      "Firemní e-maily",
+      "Profil firmy na Googlu",
+      "Nastavení domény",
+      "Hosting natrvalo v ceně",
+    ],
+    plans: [
+      { name: "Menší web", price: "od 15 000 Kč", scope: "Do 10 stránek" },
+      { name: "Firemní web", price: "od 25 000 Kč", scope: "10 až 30 stránek" },
+      { name: "Web bez omezení", price: "od 50 000 Kč", scope: "Libovolný počet stránek" },
+    ],
+    care: {
+      label: "Správa, volitelně",
+      items: [
+        { price: "490 Kč/měs", text: "Hlídání, zálohy a aktualizace webu." },
+        {
+          price: "990 Kč/měs",
+          text: "K tomu neomezené úpravy textů, fotek i ceníku. Změnu mi pošlete, já ji udělám. Kromě předělání celého webu.",
+        },
+      ],
+    },
+  },
+  {
+    id: "e-shopy",
+    title: "E-shopy na míru",
+    text: "Bez Shoptetu a šablon. E-shop postavený přesně pro vaše zboží.",
+    includes: [
+      "Design a tvorba na míru",
+      "Varianty produktů",
+      "Administrace produktů a objednávek",
+      "Napojení plateb a dopravy",
+      "SEO",
+    ],
+    plans: [
+      { name: "Menší e-shop", price: "od 60 000 Kč", scope: "Do 20 produktů s variantami", monthly: "+ správa 1 490 Kč/měs" },
+      { name: "Větší e-shop", price: "od 80 000 Kč", scope: "Do 50 produktů s variantami", monthly: "+ správa 2 490 Kč/měs" },
+      { name: "E-shop bez omezení", price: "Cena na míru", scope: "Libovolný počet produktů", monthly: "+ správa podle rozsahu" },
+    ],
+    care: {
+      label: "Správa, součást e-shopu",
+      items: [
+        {
+          price: "od 1 490 Kč/měs",
+          text: "Hosting a databáze, zálohy, bezpečnost a neomezené úpravy. Kromě předělání celého e-shopu.",
+        },
+      ],
+      note: "Poplatky platební brány a dopravců platíte přímo jim, smlouvy máte na své jméno.",
+    },
+  },
+  {
+    id: "systemy",
+    title: "Systémy na míru",
+    text: "Rezervace, evidence klientů nebo sklad. Samostatně, nebo jako součást webu.",
+    includes: ["Návrh podle toho, jak pracujete", "Vlastní administrace", "Napojení na váš web"],
+    plans: [
+      {
+        name: "Systém na míru",
+        price: "od 40 000 Kč",
+        scope: "Rezervační systém, CRM, správa skladu",
+        monthly: "+ správa od 1 490 Kč/měs",
+      },
+    ],
+    care: {
+      label: "Správa, součást systému",
+      items: [
+        {
+          price: "od 1 490 Kč/měs",
+          text: "Hosting a databáze, zálohy, bezpečnost a neomezené úpravy. Kromě předělání celého systému.",
+        },
+      ],
+    },
+  },
+];
+
 export type Project = {
   slug: string;
   name: string;
@@ -122,7 +215,7 @@ export const projects: Project[] = [
     seoTitle: "3DTiskDesign: web, SEO a Google Ads pro 3D tisk",
     summary: "Web, značka a kampaně pro 3D tisk na zakázku. Výsledek: přes 300 nových konverzí.",
     about:
-      "3DTiskDesign tiskne na zakázku od prototypů po sériovou výrobu a doručuje po celé republice. Dostal jsem celé zadání: navrhl jsem web ve Figmě, postavil ho na WordPressu, sjednotil vizuál značky a nastavil SEO. Pak jsem rozjel kampaně v Google Ads s CTR 6,6 % a dál se starám o hosting, doménu i správu webu. Web je ve vyhledávání v první desítce a přinesl přes 300 nových konverzí.",
+      "3DTiskDesign z Bystřice pod Hostýnem tiskne na zakázku od prototypů po sériovou výrobu a doručuje po celé republice. Dostal jsem celé zadání: navrhl jsem web ve Figmě, postavil ho na WordPressu, sjednotil vizuál značky a nastavil SEO. Pak jsem rozjel kampaně v Google Ads s CTR 6,6 % a dál se starám o hosting, doménu i správu webu. Web je ve vyhledávání v první desítce a přinesl přes 300 nových konverzí.",
     did: [
       "Návrh ve Figmě a web na WordPressu",
       "Jednotný vizuál značky",
@@ -200,7 +293,7 @@ export const projects: Project[] = [
     seoTitle: "Profimytí: web, texty a místní SEO pro čištění fasád",
     summary: "Z hotové šablony web, který firmu dostal do první desítky místního hledání.",
     about:
-      "Profimytí čistí fasády, střechy a dlažby. Web stál na hotové šabloně, ze které jsem udělal nástroj pro získávání zakázek: napsal jsem nové texty, upravil šablonu na míru a nastavil místní SEO, hosting i firemní e-maily. Web je teď v místních výsledcích v první desítce a organická návštěvnost roste. Na SEO dál pracuji, aby byl web připravený na hlavní sezónu.",
+      "Profimytí z Bystřice pod Hostýnem čistí fasády, střechy a dlažby. Web stál na hotové šabloně, ze které jsem udělal nástroj pro získávání zakázek: napsal jsem nové texty, upravil šablonu na míru a nastavil místní SEO, hosting i firemní e-maily. Web je teď v místních výsledcích v první desítce a organická návštěvnost roste. Na SEO dál pracuji, aby byl web připravený na hlavní sezónu.",
     did: ["Úprava šablony na míru", "Nové texty webu", "Místní SEO", "Hosting a firemní e-maily", "Průběžná optimalizace"],
     highlight: { value: "Top 10", label: "v místních výsledcích" },
     stats: [
@@ -235,8 +328,12 @@ export const steps = [
 
 export const faq = [
   {
+    q: "Pracujete jen ve Zlínském kraji?",
+    a: "Ne. Sídlím v Bystřici pod Hostýnem a za firmami ze Zlína, Kroměříže, Holešova, Valašského Meziříčí, Vsetína, Přerova nebo Hranic rád přijedu osobně. Po celé ČR spolupracuji online, návrh i hotový web uvidíte v prohlížeči.",
+  },
+  {
     q: "Kolik stojí tvorba webu nebo e-shopu?",
-    a: "Záleží na rozsahu: kolik stránek nebo produktů, jestli potřebujete texty a co se má napojit (platby, doprava, fakturace). Po krátké konzultaci vám pošlu konkrétní nabídku, bez překvapení na konci.",
+    a: "Prezentační web stojí od 15 000 Kč, systém na míru od 40 000 Kč a e-shop na míru od 60 000 Kč. U e-shopů a systémů k tomu patří měsíční správa od 1 490 Kč. Ceny jsou konečné, nejsem plátce DPH. Přesná částka záleží na rozsahu a pošlu ji po krátké konzultaci zdarma, bez překvapení na konci.",
   },
   {
     q: "Jak dlouho tvorba webu trvá?",
@@ -244,7 +341,7 @@ export const faq = [
   },
   {
     q: "Na čem weby a e-shopy stavíte?",
-    a: "Podle toho, co web potřebuje. Prezentační weby stavím na WordPressu, aby šly snadno upravovat. E-shopy a systémy na míru programuji v Next.js nebo Astru s databází Supabase a provozem na Cloudflare, stejně jako jsemzvosku.cz.",
+    a: "Podle toho, co web potřebuje. Prezentační weby stavím v Astru: jsou rychlé, bezpečné a jejich hosting je proto v ceně natrvalo. E-shopy a weby se systémem (rezervace, evidence klientů, sklad) programuji v Next.js s databází Supabase a provozem na Cloudflare, stejně jako jsemzvosku.cz. Hotové e-shopové platformy nepoužívám.",
   },
   {
     q: "Proč e-shop na míru a ne hotová platforma?",
@@ -260,15 +357,15 @@ export const faq = [
   },
   {
     q: "Postaráte se o doménu, hosting a e-maily?",
-    a: "Ano. Vyřeším doménu, hosting i firemní e-maily, abyste se o techniku nemuseli starat.",
+    a: "Ano. Nastavím doménu i firemní e-maily, abyste se o techniku nemuseli starat. Hosting prezentačního webu máte v ceně natrvalo, u e-shopů a systémů je součástí měsíční správy.",
   },
   {
     q: "Pomůžete s profilem firmy na Googlu?",
     a: "Ano. Založím nebo vyladím profil firmy na Googlu, aby vás lidé našli v Mapách a v místním hledání. Kadeřnictví Šik je díky místnímu SEO v Top 5.",
   },
   {
-    q: "Zvládnu web, e-shop nebo systém spravovat sám?",
-    a: "Ano. Každý web, e-shop i systém má přehlednou administraci, ve které upravíte texty, produkty, objednávky i rezervace bez programátora.",
+    q: "Kdo bude web upravovat?",
+    a: "E-shopy a systémy mají vlastní administraci, ve které produkty, objednávky, sklad i rezervace spravujete sami. Prezentační weby administraci nemají, aby zůstaly rychlé a bezpečné. Změny textů, fotek nebo ceníku mi pošlete a já je udělám: se správou za 990 Kč měsíčně bez omezení, jinak jednorázově.",
   },
   {
     q: "Jak rychle uvidím výsledky z Googlu?",
