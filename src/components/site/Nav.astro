@@ -1,8 +1,18 @@
 ---
-import { nav } from "../../data/site";
+import { nav, pricing, services } from "../../data/site";
 
 const path = Astro.url.pathname.replace(/\/$/, "") || "/";
 const isActive = (href: string) => path === href || path.startsWith(href + "/");
+
+// the services dropdown: each service with its starting price
+const sub = services.map((s) => ({
+  href: `/sluzby/${s.id}`,
+  n: s.n,
+  title: s.title,
+  short: s.short,
+  from: pricing.find((g) => g.id === s.page.pricing)?.plans.find((p) => p.from)?.price,
+}));
+const DROP = "/sluzby";
 ---
 
 <header class="nav">
@@ -12,11 +22,42 @@ const isActive = (href: string) => path === href || path.startsWith(href + "/");
 
   <nav class="nav-links" aria-label="Hlavní navigace">
     {
-      nav.map((item) => (
-        <a href={item.href} class:list={["nav-link", { "is-active": isActive(item.href) }]} aria-current={isActive(item.href) ? "page" : undefined}>
-          {item.label}
-        </a>
-      ))
+      nav.map((item) =>
+        item.href === DROP ? (
+          <div class="nav-drop" data-drop>
+            <a href={item.href} class:list={["nav-link", { "is-active": isActive(item.href) }]} aria-current={path === item.href ? "page" : undefined}>
+              {item.label}
+            </a>
+            <button class="nav-drop-btn" type="button" aria-expanded="false" aria-controls="nav-drop-panel" aria-label="Zobrazit služby">
+              <svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            </button>
+            <div class="nav-drop-panel" id="nav-drop-panel">
+              <ul>
+                {sub.map((s) => (
+                  <li>
+                    <a href={s.href} class:list={["nav-drop-item", { "is-active": path === s.href }]} aria-current={path === s.href ? "page" : undefined}>
+                      <span class="nav-drop-n">{s.n}</span>
+                      <span class="nav-drop-text">
+                        <b>{s.title}</b>
+                        <span>{s.short}</span>
+                      </span>
+                      {s.from && <span class="nav-drop-price">{s.from}</span>}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              <div class="nav-drop-foot">
+                <a href="/sluzby" class="link-arrow">Všechny služby <span aria-hidden="true">→</span></a>
+                <a href="/cenik" class="link-arrow">Ceník <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        ) : (
+          <a href={item.href} class:list={["nav-link", { "is-active": isActive(item.href) }]} aria-current={isActive(item.href) ? "page" : undefined}>
+            {item.label}
+          </a>
+        ),
+      )
     }
   </nav>
 
@@ -30,7 +71,25 @@ const isActive = (href: string) => path === href || path.startsWith(href + "/");
 
 <div class="menu" id="mobile-menu" hidden>
   <nav aria-label="Mobilní navigace">
-    {nav.map((item) => <a href={item.href} class="menu-link">{item.label}</a>)}
+    {
+      nav.map((item) => (
+        <>
+          <a href={item.href} class="menu-link">
+            {item.label}
+          </a>
+          {item.href === DROP && (
+            <div class="menu-sub">
+              {sub.map((s) => (
+                <a href={s.href}>
+                  {s.title}
+                  {s.from && <span>{s.from}</span>}
+                </a>
+              ))}
+            </div>
+          )}
+        </>
+      ))
+    }
   </nav>
   <a href="/kontakt" class="btn btn-dark">Nezávazná konzultace</a>
 </div>
@@ -45,4 +104,28 @@ const isActive = (href: string) => path === href || path.startsWith(href + "/");
     if (open) menu.hidden = false;
     else setTimeout(() => (menu.hidden = true), 500);
   });
+
+  // services dropdown: opens on hover (CSS) and on the arrow button; Esc or a click outside closes it
+  const drop = document.querySelector<HTMLElement>("[data-drop]");
+  const btn = drop?.querySelector<HTMLButtonElement>(".nav-drop-btn");
+  if (drop && btn) {
+    const set = (open: boolean) => {
+      drop.classList.toggle("is-open", open);
+      btn.setAttribute("aria-expanded", String(open));
+    };
+    btn.addEventListener("click", () => set(!drop.classList.contains("is-open")));
+    drop.addEventListener("mouseleave", () => set(false));
+    document.addEventListener("click", (e) => {
+      if (!drop.contains(e.target as Node)) set(false);
+    });
+    drop.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        set(false);
+        btn.focus();
+      }
+    });
+    drop.addEventListener("focusout", (e) => {
+      if (!drop.contains(e.relatedTarget as Node)) set(false);
+    });
+  }
 </script>

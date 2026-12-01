@@ -18,6 +18,15 @@ const refs = s.page.projects.map((slug) => projects.find((p) => p.slug === slug)
 const questions = s.page.faq.map(faqLookup);
 const others = services.filter((o) => o.id !== s.id);
 const from = group.plans.find((p) => p.from)!.price;
+
+// "Co dostanete" bento on 4 columns: the lead tile takes 2×2, the next four fill the 2×2 beside
+// it; whatever is left shares the rows below. Tiles marked wide span 2 columns so no row has a gap.
+const n = s.page.get.length;
+const wide = new Set<number>();
+if (n - 1 < 4) for (let i = 1; i <= 4 - (n - 1); i++) wide.add(i);
+const rest = Math.max(0, n - 5);
+if (rest % 2 === 1) wide.add(n - 1);
+if (rest === 2) [n - 2, n - 1].forEach((i) => wide.add(i));
 ---
 
 <SiteLayout
@@ -63,12 +72,13 @@ const from = group.plans.find((p) => p.from)!.price;
           <h2 class="h2" data-split>Všechno <span class="muted">od jednoho člověka.</span></h2>
         </div>
       </header>
-      <ol class="svc-points" data-reveal="stagger">
+      <ol class="svc-bento" data-reveal="stagger">
         {
-          s.points.map((p, i) => (
-            <li>
-              <span>{String(i + 1).padStart(2, "0")}</span>
-              {p}
+          s.page.get.map((p, i) => (
+            <li class:list={["svc-tile", i === 0 && "svc-tile-lead", wide.has(i) && "svc-tile-wide"]}>
+              <span class="svc-tile-n">{String(i + 1).padStart(2, "0")}</span>
+              <h3>{p.title}</h3>
+              <p>{p.text}</p>
             </li>
           ))
         }

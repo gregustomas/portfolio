@@ -52,6 +52,8 @@ export type Service = {
     projects: string[];
     /** questions from `faq` / `priceFaq` */
     faq: string[];
+    /** "Co dostanete": what each point means for the client, first one is the lead */
+    get: { title: string; text: string }[];
   };
 };
 
@@ -86,6 +88,15 @@ export const services: Service[] = [
         "Pomůžete s profilem firmy na Googlu?",
         "Předěláte i můj stávající web?",
       ],
+      get: [
+        { title: "Design a tvorba webu", text: "Návrh na míru vaší firmě, žádná šablona. Uvidíte ho dřív, než napíšu první řádek kódu." },
+        { title: "Obsah a texty", text: "Texty napíšu tak, aby jim rozuměli zákazníci i Google. Nemusíte nic připravovat." },
+        { title: "SEO", text: "Struktura, nadpisy a rychlost pro Google od první řádky, ne až po spuštění." },
+        { title: "Výkon a rychlost", text: "Web se rychle načte i na mobilu, takže lidé neodejdou ke konkurenci." },
+        { title: "Profil firmy na Googlu", text: "Založím nebo vyladím profil, aby vás lidé našli v Mapách a v místním hledání." },
+        { title: "Hosting a doména", text: "Doménu nastavím, hosting máte v ceně natrvalo. O techniku se nestaráte." },
+        { title: "Firemní e-maily", text: "Adresy na vaší doméně, například info@vasefirma.cz." },
+      ],
     },
   },
   {
@@ -117,6 +128,15 @@ export const services: Service[] = [
         "Proč je u e-shopů a systémů správa povinná?",
         "Kdo bude web upravovat?",
       ],
+      get: [
+        { title: "Platby", text: "Kartou, Apple Pay i Google Pay přes platební bránu. Peníze chodí rovnou vám." },
+        { title: "Doprava a výdejní místa", text: "Výběr výdejního místa přímo v košíku i osobní odběr." },
+        { title: "Uživatelské účty", text: "Zákazníci vidí své objednávky. Nakoupit jde i bez registrace." },
+        { title: "Vlastní administrace", text: "Objednávky, produkty i sklad spravujete sami." },
+        { title: "Kategorie a varianty", text: "Velikosti, provedení i dárkové sady, přehledně v kategoriích." },
+        { title: "Zabezpečení", text: "Platby přes ověřenou bránu, šifrované spojení a pravidelné zálohy." },
+        { title: "SEO", text: "Produkty a kategorie připravené pro Google, aby vás lidé našli i bez reklamy." },
+      ],
     },
   },
   {
@@ -139,6 +159,12 @@ export const services: Service[] = [
         "Proč je u e-shopů a systémů správa povinná?",
         "Kdo bude web upravovat?",
         "Jak dlouho tvorba webu trvá?",
+      ],
+      get: [
+        { title: "Rezervační systémy", text: "Zákazník si vybere termín sám, kdykoli a bez telefonování. Vy máte všechny rezervace na jednom místě." },
+        { title: "Správa klientů", text: "Klienti, jejich historie a poznámky pohromadě." },
+        { title: "Správa skladu", text: "Sklad se odečte s každou objednávkou, takže neprodáte, co nemáte." },
+        { title: "Blogové systémy", text: "Články píšete a upravujete sami, bez programátora." },
       ],
     },
   },
