@@ -356,6 +356,7 @@ export function initMotion() {
     gsap.set(slides, { autoAlpha: 0, y: 60 });
     gsap.set(bgs.slice(1), { autoAlpha: 0 });
 
+    let promoted = false;
     const tl = gsap.timeline({
       scrollTrigger: {
         trigger: section,
@@ -365,11 +366,18 @@ export function initMotion() {
         invalidateOnRefresh: true,
         onRefresh: layout,
       },
-      // promote the wall to its own layer only while it is actually scaled (the scrubbed state,
-      // not the raw scroll); at rest it paints as plain, crisp text
+      // Promote the wall to its own layer only when the flight starts near rest. Chrome fixes a
+      // will-change layer's raster scale when it is created: promoted while the wall comes back
+      // into view at ~10x (scrolling up), it was rasterised at 10x, ran out of tile memory and
+      // drew in patches for a second. Hidden, it drops the layer; on the way back it paints
+      // normally at its current size until it is at rest again.
       onUpdate: () => {
         const s = Number(gsap.getProperty(wall, "scale"));
-        wall.style.willChange = s > 1.001 ? "transform" : "";
+        const visible = Number(gsap.getProperty(wall, "opacity")) > 0;
+        if (s <= 1.001 || !visible) promoted = false;
+        else if (!promoted && s < 1.3) promoted = true;
+        const wc = promoted ? "transform" : "";
+        if (wall.style.willChange !== wc) wall.style.willChange = wc;
       },
     });
     // Every tween here is fromTo with explicit start values. invalidateOnRefresh re-records
