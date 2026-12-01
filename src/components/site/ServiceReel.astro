@@ -2,7 +2,7 @@
 import { services } from "../../data/site";
 
 interface Props {
-  /** services page: scenes get ids (#e-shop, …) and no "detail" links */
+  /** services page: scenes get ids (#e-shop, …) for the anchor chips */
   anchors?: boolean;
 }
 const { anchors = false } = Astro.props;
@@ -42,11 +42,9 @@ const Title = anchors ? "h2" : "h3";
                 ))}
               </ul>
               <div class="reel-links">
-                {!anchors && (
-                  <a href={`/sluzby#${s.id}`} class="link-arrow">
-                    Detail služby <span aria-hidden="true">→</span>
-                  </a>
-                )}
+                <a href={`/sluzby/${s.id}`} class="link-arrow">
+                  Detail služby <span aria-hidden="true">→</span>
+                </a>
                 <a href={s.proof.href} class="reel-proof">
                   {s.proof.label} <span aria-hidden="true">→</span>
                 </a>

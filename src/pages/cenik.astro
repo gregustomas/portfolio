@@ -1,0 +1,107 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+import PriceGroup from "../components/site/PriceGroup.astro";
+import { pricing, priceFaq } from "../data/site";
+import { breadcrumbs, faqPage, pricingSchema } from "../data/seo";
+
+// the three starting prices up front, cheapest first
+const starts = [
+  { group: pricing[0], label: "Prezentační web", note: "Hosting natrvalo v ceně" },
+  { group: pricing[2], label: "Systém na míru", note: "Rezervace, CRM, sklad" },
+  { group: pricing[1], label: "E-shop na míru", note: "Bez Shoptetu a šablon" },
+].map((s) => ({ ...s, from: Math.min(...s.group.plans.flatMap((p) => (p.from ? [p.from] : [])))}));
+
+const always = [
+  { title: "Konzultace zdarma", text: "Než cokoli zaplatíte, probereme, co opravdu potřebujete." },
+  { title: "Design na míru", text: "Žádné šablony. Web navrhnu pro vaši firmu a vaše zákazníky." },
+  { title: "Mobil a SEO", text: "Rychlý web na telefonu i počítači, připravený pro Google." },
+  { title: "Konečná cena", text: "Nejsem plátce DPH, k ceně se nic nepřičítá." },
+];
+const fmt = (n: number) => n.toLocaleString("cs-CZ").replace(/\s/g, " ");
+---
+
+<SiteLayout
+  title="Ceník: kolik stojí web, e-shop nebo systém na míru"
+  description="Prezentační web od 15 000 Kč, systém na míru od 40 000 Kč, e-shop na míru od 60 000 Kč. Nejsem plátce DPH, ceny jsou konečné."
+  schema={[pricingSchema(), faqPage(priceFaq), breadcrumbs([{ name: "Ceník", path: "/cenik" }])]}
+>
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow" data-reveal>Ceník</p>
+      <h1 class="h1" data-split>Férové ceny. <span class="muted">Bez DPH navíc.</span></h1>
+      <p class="lead" data-reveal data-delay="0.4">
+        Web pro živnostníka i e-shop na míru. Nejsem plátce DPH, takže cena, kterou vidíte, je konečná. Přesnou
+        částku vám pošlu po konzultaci zdarma.
+      </p>
+    </div>
+  </section>
+
+  <!-- the three starting prices, each a door to its plans below -->
+  <section class="wrap" style="padding-bottom: var(--section)">
+    <ul class="price-starts" data-reveal="stagger">
+      {
+        starts.map((s, i) => (
+          <li>
+            <a href={`#cenik-${s.group.id}`} class="price-start" data-cursor="Balíčky">
+              <span class="price-start-n">{String(i + 1).padStart(2, "0")}</span>
+              <span class="price-start-label">{s.label}</span>
+              <span class="price-start-from">od</span>
+              <strong class="price-start-value">
+                {fmt(s.from)}
+                <small>Kč</small>
+              </strong>
+              <span class="price-start-note">{s.note}</span>
+              <span class="price-start-go" aria-hidden="true">↓</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <ul class="price-always" data-reveal="stagger">
+      {
+        always.map((a) => (
+          <li>
+            <strong>{a.title}</strong>
+            <span>{a.text}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <!-- ALL PLANS -->
+  <section class="section" id="balicky" style="padding-top: 0">
+    <div class="wrap">
+      <header class="section-head">
+        <div>
+          <p class="eyebrow">Všechny balíčky</p>
+          <h2 class="h2" data-split>Co přesně <span class="muted">dostanete.</span></h2>
+        </div>
+      </header>
+
+      <div class="pricing">
+        {pricing.map((g) => <PriceGroup group={g} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="otazky" style="padding-top: 0">
+    <div class="wrap faq">
+      <div>
+        <p class="eyebrow">Časté otázky</p>
+        <h2 class="h2" data-split style="margin-top: 1.4rem">Na co se ptáte u ceny.</h2>
+      </div>
+      <div class="faq-list" data-reveal="stagger">
+        {
+          priceFaq.map((f) => (
+            <details class="faq-item" name="faq">
+              <summary>{f.q}</summary>
+              <p>{f.a}</p>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</SiteLayout>

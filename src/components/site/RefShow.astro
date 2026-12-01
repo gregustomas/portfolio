@@ -1,0 +1,64 @@
+---
+// One project on its own stage: the whole site on desktop with the phone version over it,
+// its numbers and links. Used on /reference and on the service pages.
+import { Image } from "astro:assets";
+import BrowserFrame from "./BrowserFrame.astro";
+import type { Project } from "../../data/site";
+
+interface Props {
+  project: Project;
+  /** 1-based position, shown as 01, 02… */
+  n: number;
+  /** heading level of the project name */
+  as?: "h2" | "h3";
+}
+const { project: p, n, as: Title = "h2" } = Astro.props;
+---
+
+<article class="ref-show" id={p.slug}>
+  <a href={`/reference/${p.slug}`} class="ref-visual" data-cursor="Detail" aria-label={`Detail projektu ${p.name}`} data-reveal>
+    <BrowserFrame
+      img={p.desktop}
+      alt={`Úvodní stránka webu ${p.domain}: ${p.tagline}`}
+      domain={p.domain}
+      widths={[800, 1400]}
+      sizes="(min-width: 1024px) 50vw, 92vw"
+      parallax={false}
+    />
+    <div class="ref-phone" style={`--arm: ${(p.mobile.width / p.mobile.height).toFixed(4)}`}>
+      <Image src={p.mobile} alt={`Web ${p.domain} na mobilu`} widths={[240, 480]} sizes="(min-width: 1024px) 12vw, 28vw" />
+    </div>
+  </a>
+
+  <div class="ref-body">
+    <p class="ref-kicker">
+      <span class="ref-n">{String(n).padStart(2, "0")}</span>
+      {p.tagline}
+    </p>
+    <Title class="ref-name">
+      <a href={`/reference/${p.slug}`}>{p.name}</a>
+    </Title>
+    <p class="body-muted">{p.summary}</p>
+    <dl class="ref-stats">
+      {
+        p.stats.map((s) => (
+          <div>
+            <dt>{s.value}</dt>
+            <dd>{s.label}</dd>
+          </div>
+        ))
+      }
+    </dl>
+    <ul class="chips">
+      {p.services.map((s) => <li>{s}</li>)}
+    </ul>
+    <div class="ref-links">
+      <a href={`/reference/${p.slug}`} class="btn btn-dark btn-sm">
+        Celý projekt <span aria-hidden="true">→</span>
+      </a>
+      <a href={p.url} target="_blank" rel="noopener" class="link-arrow">
+        {p.domain} ↗
+      </a>
+    </div>
+  </div>
+</article>

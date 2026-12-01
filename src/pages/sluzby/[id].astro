@@ -1,0 +1,167 @@
+---
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import PriceGroup from "../../components/site/PriceGroup.astro";
+import RefShow from "../../components/site/RefShow.astro";
+import { faqLookup, pricing, projects, services, steps, type Service } from "../../data/site";
+import { breadcrumbs, faqPage, serviceSchema } from "../../data/seo";
+
+export function getStaticPaths() {
+  return services.map((service) => ({ params: { id: service.id }, props: { service } }));
+}
+
+interface Props {
+  service: Service;
+}
+const { service: s } = Astro.props;
+const group = pricing.find((g) => g.id === s.page.pricing)!;
+const refs = s.page.projects.map((slug) => projects.find((p) => p.slug === slug)!);
+const questions = s.page.faq.map(faqLookup);
+const others = services.filter((o) => o.id !== s.id);
+const from = group.plans.find((p) => p.from)!.price;
+---
+
+<SiteLayout
+  title={s.page.seoTitle}
+  description={s.page.description}
+  schema={[
+    serviceSchema(s),
+    faqPage(questions),
+    breadcrumbs([
+      { name: "Služby", path: "/sluzby" },
+      { name: s.title, path: `/sluzby/${s.id}` },
+    ]),
+  ]}
+>
+  <section class="page-hero svc-hero">
+    <div class="wrap">
+      <p class="eyebrow" data-reveal><a href="/sluzby">Služby</a> &nbsp;/&nbsp; {s.n}</p>
+      <h1 class="h1" data-split>{s.title}. <span class="muted">{s.short}</span></h1>
+      <div class="svc-hero-foot">
+        <p class="lead" data-reveal data-delay="0.4">{s.lead}</p>
+        <div class="svc-hero-cta" data-reveal data-delay="0.5">
+          <p class="svc-from"><span>Cena</span> <b>{from}</b></p>
+          <div class="ref-links">
+            <a href="/kontakt" class="btn btn-dark" data-magnetic>Nezávazná konzultace <span aria-hidden="true">→</span></a>
+            <a href="#cenik" class="btn btn-light">Ceník</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="svc-media" data-clip>
+      <video src={`/media/${s.video}.mp4`} poster={`/media/${s.video}.jpg`} autoplay muted loop playsinline preload="metadata"></video>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <header class="section-head">
+        <div>
+          <p class="eyebrow">Co dostanete</p>
+          <h2 class="h2" data-split>Všechno <span class="muted">od jednoho člověka.</span></h2>
+        </div>
+      </header>
+      <ol class="svc-points" data-reveal="stagger">
+        {
+          s.points.map((p, i) => (
+            <li>
+              <span>{String(i + 1).padStart(2, "0")}</span>
+              {p}
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" id="cenik" style="padding-top: 0">
+    <div class="wrap">
+      <header class="section-head">
+        <div>
+          <p class="eyebrow">Ceník</p>
+          <h2 class="h2" data-split>Kolik to stojí. <span class="muted">Bez DPH navíc.</span></h2>
+        </div>
+        <a href="/cenik" class="link-arrow">Celý ceník <span aria-hidden="true">→</span></a>
+      </header>
+      <div class="pricing">
+        <PriceGroup group={group} />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 0">
+    <div class="wrap">
+      <header class="section-head">
+        <div>
+          <p class="eyebrow">Ukázky</p>
+          <h2 class="h2" data-split>Jak to vypadá <span class="muted">v praxi.</span></h2>
+        </div>
+        <a href="/reference" class="link-arrow">Všechny reference <span aria-hidden="true">→</span></a>
+      </header>
+    </div>
+    <div class="wrap ref-shows" style="padding-bottom: 0">
+      {refs.map((p, i) => <RefShow project={p} n={i + 1} as="h3" />)}
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 0">
+    <div class="wrap">
+      <header class="section-head">
+        <div>
+          <p class="eyebrow">Postup</p>
+          <h2 class="h2" data-split>Od hovoru <span class="muted">ke spuštění.</span></h2>
+        </div>
+      </header>
+      <ol class="process" data-reveal="stagger">
+        {
+          steps.map((st) => (
+            <li>
+              <span class="process-n">{st.n}</span>
+              <h3>{st.title}</h3>
+              <p>{st.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 0">
+    <div class="wrap faq">
+      <div>
+        <p class="eyebrow">Časté otázky</p>
+        <h2 class="h2" data-split style="margin-top: 1.4rem">Na co se ptáte.</h2>
+      </div>
+      <div class="faq-list" data-reveal="stagger">
+        {
+          questions.map((f) => (
+            <details class="faq-item" name="faq">
+              <summary>{f.q}</summary>
+              <p>{f.a}</p>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 0">
+    <div class="wrap">
+      <p class="eyebrow">Další služby</p>
+      <div class="svc-others" data-reveal="stagger">
+        {
+          others.map((o) => (
+            <a href={`/sluzby/${o.id}`} class="svc-other">
+              <span class="ref-n">{o.n}</span>
+              <span class="svc-other-title">{o.title}</span>
+              <span class="body-muted">{o.short}</span>
+              <span class="svc-other-go" aria-hidden="true">→</span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</SiteLayout>

@@ -18,6 +18,7 @@ export const nav = [
   { label: "Úvod", href: "/" },
   { label: "Služby", href: "/sluzby" },
   { label: "Reference", href: "/reference" },
+  { label: "Ceník", href: "/cenik" },
   { label: "Kontakt", href: "/kontakt" },
 ];
 
@@ -41,6 +42,17 @@ export type Service = {
   video: string;
   /** a real project that proves it */
   proof: { label: string; href: string };
+  /** its own page, /sluzby/<id> */
+  page: {
+    seoTitle: string;
+    description: string;
+    /** id of its group in `pricing` */
+    pricing: string;
+    /** project slugs shown as examples */
+    projects: string[];
+    /** questions from `faq` / `priceFaq` */
+    faq: string[];
+  };
 };
 
 export const services: Service[] = [
@@ -61,6 +73,20 @@ export const services: Service[] = [
     ],
     video: "web-typing",
     proof: { label: "3DTiskDesign: přes 300 nových konverzí", href: "/reference/3dtiskdesign" },
+    page: {
+      seoTitle: "Tvorba webových stránek na míru od 15 000 Kč",
+      description:
+        "Prezentační web na klíč: design, texty, SEO, profil na Googlu a hosting natrvalo v ceně. Od 15 000 Kč, nejsem plátce DPH. Zlínský kraj i celá ČR.",
+      pricing: "weby",
+      projects: ["3dtiskdesign", "kadernictvi-sik", "profimyti"],
+      faq: [
+        "Jak dlouho tvorba webu trvá?",
+        "Musím mít připravené texty a fotky?",
+        "Kdo bude web upravovat?",
+        "Pomůžete s profilem firmy na Googlu?",
+        "Předěláte i můj stávající web?",
+      ],
+    },
   },
   {
     id: "e-shop",
@@ -79,6 +105,19 @@ export const services: Service[] = [
     ],
     video: "seo-scroll",
     proof: { label: "jsemzvosku.cz: PageSpeed 92 na mobilu", href: "/reference/jsemzvosku" },
+    page: {
+      seoTitle: "E-shop na míru bez šablon od 60 000 Kč",
+      description:
+        "E-shop na míru: platby kartou, Apple Pay i Google Pay, doprava na výdejní místa, faktury a vlastní administrace. Od 60 000 Kč, nejsem plátce DPH.",
+      pricing: "e-shopy",
+      projects: ["jsemzvosku"],
+      faq: [
+        "Proč e-shop na míru a ne hotová platforma?",
+        "Na čem weby a e-shopy stavíte?",
+        "Proč je u e-shopů a systémů správa povinná?",
+        "Kdo bude web upravovat?",
+      ],
+    },
   },
   {
     id: "systemy",
@@ -89,6 +128,19 @@ export const services: Service[] = [
     points: ["Rezervační systémy", "Správa klientů", "Správa skladu", "Blogové systémy"],
     video: "systems-inventory",
     proof: { label: "jsemzvosku.cz: sklad a administrace na míru", href: "/reference/jsemzvosku" },
+    page: {
+      seoTitle: "Systémy na míru: rezervace, klienti a sklad od 40 000 Kč",
+      description:
+        "Rezervační systém, evidence klientů nebo správa skladu na míru vaší firmě, samostatně nebo jako součást webu. Od 40 000 Kč, nejsem plátce DPH.",
+      pricing: "systemy",
+      projects: ["jsemzvosku"],
+      faq: [
+        "Na čem weby a e-shopy stavíte?",
+        "Proč je u e-shopů a systémů správa povinná?",
+        "Kdo bude web upravovat?",
+        "Jak dlouho tvorba webu trvá?",
+      ],
+    },
   },
 ];
 
@@ -97,7 +149,8 @@ export type PriceGroup = {
   title: string;
   text: string;
   includes: string[];
-  plans: { name: string; price: string; scope: string; monthly?: string }[];
+  /** `from`: the lowest price in CZK (for the calculator and structured data); none = priced individually */
+  plans: { name: string; price: string; from?: number; scope: string; monthly?: string }[];
   care: { label: string; items: { price: string; text: string }[]; note?: string };
 };
 
@@ -117,9 +170,9 @@ export const pricing: PriceGroup[] = [
       "Hosting natrvalo v ceně",
     ],
     plans: [
-      { name: "Menší web", price: "od 15 000 Kč", scope: "Do 10 stránek" },
-      { name: "Firemní web", price: "od 25 000 Kč", scope: "10 až 30 stránek" },
-      { name: "Web bez omezení", price: "od 50 000 Kč", scope: "Libovolný počet stránek" },
+      { name: "Menší web", price: "od 15 000 Kč", from: 15_000, scope: "Do 10 stránek" },
+      { name: "Firemní web", price: "od 25 000 Kč", from: 25_000, scope: "10 až 30 stránek" },
+      { name: "Web bez omezení", price: "od 50 000 Kč", from: 50_000, scope: "Libovolný počet stránek" },
     ],
     care: {
       label: "Správa, volitelně",
@@ -144,8 +197,8 @@ export const pricing: PriceGroup[] = [
       "SEO",
     ],
     plans: [
-      { name: "Menší e-shop", price: "od 60 000 Kč", scope: "Do 20 produktů s variantami", monthly: "+ správa 1 490 Kč/měs" },
-      { name: "Větší e-shop", price: "od 80 000 Kč", scope: "Do 50 produktů s variantami", monthly: "+ správa 2 490 Kč/měs" },
+      { name: "Menší e-shop", price: "od 60 000 Kč", from: 60_000, scope: "Do 20 produktů s variantami", monthly: "+ správa 1 490 Kč/měs" },
+      { name: "Větší e-shop", price: "od 80 000 Kč", from: 80_000, scope: "Do 50 produktů s variantami", monthly: "+ správa 2 490 Kč/měs" },
       { name: "E-shop bez omezení", price: "Cena na míru", scope: "Libovolný počet produktů", monthly: "+ správa podle rozsahu" },
     ],
     care: {
@@ -168,6 +221,7 @@ export const pricing: PriceGroup[] = [
       {
         name: "Systém na míru",
         price: "od 40 000 Kč",
+        from: 40_000,
         scope: "Rezervační systém, CRM, správa skladu",
         monthly: "+ správa od 1 490 Kč/měs",
       },
@@ -374,6 +428,26 @@ export const faq = [
     a: "SEO je běh na delší trať a výsledky obvykle přicházejí postupně v řádu měsíců. Proto ho stavím do webu od začátku a hned nastavím měření, takže vidíte každý posun.",
   },
 ];
+
+/** /cenik: the price questions, two of their own plus the shared ones */
+const faqByQ = (q: string) => faq.find((f) => f.q === q)!;
+export const priceFaq = [
+  faqByQ("Kolik stojí tvorba webu nebo e-shopu?"),
+  {
+    q: "Co když potřebuji něco mezi balíčky?",
+    a: "Ceny jsou orientační a uvádím je „od“. Přesnou částku spočítám podle vašeho zadání po konzultaci zdarma a v nabídce uvidíte, co přesně za ni dostanete.",
+  },
+  {
+    q: "Proč je u e-shopů a systémů správa povinná?",
+    a: "E-shop nebo systém má databázi, platby a zákaznická data. Aby běžel bezpečně, potřebuje hosting, zálohy, bezpečnostní aktualizace a hlídání, že platby i doprava fungují. To všechno správa pokrývá, a navíc v ní máte neomezené úpravy.",
+  },
+  faqByQ("Postaráte se o doménu, hosting a e-maily?"),
+  faqByQ("Kdo bude web upravovat?"),
+  faqByQ("Proč e-shop na míru a ne hotová platforma?"),
+];
+
+/** every question by its text, for the service pages */
+export const faqLookup = (q: string) => [...faq, ...priceFaq].find((f) => f.q === q)!;
 
 /** the three beats after the camera flies through the hero window: one fact each, backed by a live project */
 export const benefits = [

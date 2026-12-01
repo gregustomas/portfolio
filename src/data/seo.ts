@@ -1,4 +1,4 @@
-import { contact, faq, projects, services, social } from "./site";
+import { contact, faq, pricing, projects, services, social, type Service } from "./site";
 import { places, type Place } from "./places";
 
 export const SITE = "https://tomasgregus.cz";
@@ -76,7 +76,7 @@ export const baseGraph = () => [
         "@type": "Offer",
         itemOffered: {
           "@type": "Service",
-          "@id": abs(`/sluzby#${s.id}`),
+          "@id": abs(`/sluzby/${s.id}`),
           name: s.title,
           description: s.lead,
         },
@@ -112,21 +112,58 @@ export const faqPage = (items: { q: string; a: string }[] = faq) => ({
   })),
 });
 
-export const servicesSchema = () =>
-  services.map((s) => ({
+/** a service at its own page, /sluzby/<id>; its starting price comes from the price list */
+export const serviceSchema = (s: Service) => {
+  const group = pricing.find((g) => g.id === s.page.pricing);
+  const from = group?.plans.find((p) => p.from)?.from;
+  return {
     "@type": "Service",
-    "@id": abs(`/sluzby#${s.id}`),
+    "@id": abs(`/sluzby/${s.id}`),
     name: s.title,
     serviceType: s.title,
+    url: abs(`/sluzby/${s.id}`),
     description: `${s.short} ${s.lead}`,
     provider: { "@id": ID.business },
     areaServed: areaServed(),
+    ...(from && {
+      offers: {
+        "@type": "Offer",
+        url: abs(`/cenik#cenik-${s.page.pricing}`),
+        priceSpecification: { "@type": "PriceSpecification", minPrice: from, priceCurrency: "CZK" },
+      },
+    }),
     hasOfferCatalog: {
       "@type": "OfferCatalog",
       name: s.title,
       itemListElement: s.points.map((p) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: p } })),
     },
-  }));
+  };
+};
+
+export const servicesSchema = () => services.map(serviceSchema);
+
+/** /cenik: every plan with a starting price as an Offer (VAT is not added: not a VAT payer) */
+export const pricingSchema = () => ({
+  "@type": "OfferCatalog",
+  "@id": abs("/cenik#cenik"),
+  name: "Ceník",
+  url: abs("/cenik"),
+  itemListElement: pricing.map((g) => ({
+    "@type": "OfferCatalog",
+    name: g.title,
+    itemListElement: g.plans
+      .filter((p) => p.from)
+      .map((p) => ({
+        "@type": "Offer",
+        name: p.name,
+        description: p.scope,
+        url: abs(`/cenik#cenik-${g.id}`),
+        seller: { "@id": ID.business },
+        priceSpecification: { "@type": "PriceSpecification", minPrice: p.from, priceCurrency: "CZK" },
+        itemOffered: { "@type": "Service", name: `${g.title}: ${p.name}` },
+      })),
+  })),
+});
 
 export const projectList = () => ({
   "@type": "ItemList",
@@ -170,7 +207,7 @@ export const placeService = (p: Place) => ({
   hasOfferCatalog: {
     "@type": "OfferCatalog",
     name: `Služby ${p.loc}`,
-    itemListElement: services.map((s) => ({ "@type": "Offer", itemOffered: { "@id": abs(`/sluzby#${s.id}`) } })),
+    itemListElement: services.map((s) => ({ "@type": "Offer", itemOffered: { "@id": abs(`/sluzby/${s.id}`) } })),
   },
 });
 
