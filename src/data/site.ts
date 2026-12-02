@@ -76,9 +76,9 @@ export const services: Service[] = [
     video: "web-typing",
     proof: { label: "3DTiskDesign: přes 300 nových konverzí", href: "/reference/3dtiskdesign" },
     page: {
-      seoTitle: "Tvorba webových stránek na míru od 15 000 Kč",
+      seoTitle: "Tvorba webových stránek na míru od 7 000 Kč",
       description:
-        "Prezentační web na klíč: design, texty, SEO, profil na Googlu a hosting natrvalo v ceně. Od 15 000 Kč, nejsem plátce DPH. Zlínský kraj i celá ČR.",
+        "Prezentační web na klíč: design, texty, SEO, profil na Googlu a hosting natrvalo v ceně. Od 7 000 Kč, nejsem plátce DPH. Zlínský kraj i celá ČR.",
       pricing: "weby",
       projects: ["3dtiskdesign", "kadernictvi-sik", "profimyti"],
       faq: [
@@ -196,6 +196,7 @@ export const pricing: PriceGroup[] = [
       "Hosting natrvalo v ceně",
     ],
     plans: [
+      { name: "Jednostránkový web", price: "od 7 000 Kč", from: 7_000, scope: "Vše na jedné stránce" },
       { name: "Menší web", price: "od 15 000 Kč", from: 15_000, scope: "Do 10 stránek" },
       { name: "Firemní web", price: "od 25 000 Kč", from: 25_000, scope: "10 až 30 stránek" },
       { name: "Web bez omezení", price: "od 50 000 Kč", from: 50_000, scope: "Libovolný počet stránek" },
@@ -415,7 +416,7 @@ export const faq = [
   },
   {
     q: "Kolik stojí tvorba webu nebo e-shopu?",
-    a: "Prezentační web stojí od 15 000 Kč, systém na míru od 40 000 Kč a e-shop na míru od 60 000 Kč. U e-shopů a systémů k tomu patří měsíční správa od 1 490 Kč. Ceny jsou konečné, nejsem plátce DPH. Přesná částka záleží na rozsahu a pošlu ji po krátké konzultaci zdarma, bez překvapení na konci.",
+    a: "Prezentační web stojí od 7 000 Kč, systém na míru od 40 000 Kč a e-shop na míru od 60 000 Kč. U e-shopů a systémů k tomu patří měsíční správa od 1 490 Kč. Ceny jsou konečné, nejsem plátce DPH. Přesná částka záleží na rozsahu a pošlu ji po krátké konzultaci zdarma, bez překvapení na konci.",
   },
   {
     q: "Jak dlouho tvorba webu trvá?",
